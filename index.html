@@ -478,14 +478,14 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 .live-events .goal-kind{background:#ffd23f}
 .live-events .sub-kind{background:#c7e7ff}
 .live-events .event-main{font-weight:900;white-space:nowrap}
-.live-events .sub-in,.live-events .sub-out{display:block}
-.live-events .sub-out{font-weight:600;color:#e6edf6}
+.live-events .sub-line{white-space:nowrap}
 .matchhead span:last-child{font-size:1.5em;line-height:1.3}
 @media (max-width:760px){
  .live-progress{padding:.9rem .75rem .85rem}
  .live-steps li{font-size:.8rem}
  .live-events li{grid-template-columns:minmax(4.15rem,max-content) minmax(0,1fr);gap:.5rem;font-size:.92rem}
  .live-events time{font-size:.8rem;padding:.08rem .4rem}
+ .live-events .sub-line{font-size:.86rem}
  .live-scoreboard{gap:.4rem;padding:.9rem .45rem}
  .live-team-name{font-size:1.05rem}
  .live-team-goals{font-size:.78rem}
@@ -552,7 +552,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .home-lineup .lineup .line span{font-size:.82rem;padding:.3rem .28rem;letter-spacing:-.02em}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223-2035">
+<link rel="stylesheet" href="meikan/style.css?v=20261223-2037">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -641,15 +641,15 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
       <li><time>前半37分</time><span><span class="event-kind">警告</span><span class="event-main">ジャーメイン良（清水）</span></span></li>
       <li><time>前半終了</time><span class="event-main">清水エスパルス 0対0 鹿島</span></li>
       <li><time>後半9分</time><span class="goal"><span class="event-kind goal-kind">得点</span><span class="goal-scorer">レオ セアラ（鹿島）</span><span class="goal-score">清水エスパルス 0対1 鹿島</span></span></li>
-      <li><time>後半16分</time><span><span class="event-kind sub-kind">交代</span><span class="sub-in">井上健太（清水）が入る</span><span class="sub-out">藤井智也が退く</span></span></li>
-      <li><time>後半16分</time><span><span class="event-kind sub-kind">交代</span><span class="sub-in">北川航也（清水）が入る</span><span class="sub-out">小塚和季が退く</span></span></li>
-      <li><time>後半22分</time><span><span class="event-kind sub-kind">交代</span><span class="sub-in">オ セフン（清水）が入る</span><span class="sub-out">嶋本悠大が退く</span></span></li>
-      <li><time>後半27分</time><span><span class="event-kind sub-kind">交代</span><span class="sub-in">チャヴリッチ（鹿島）が入る</span><span class="sub-out">ヤン マテウスが退く</span></span></li>
+      <li><time>後半16分</time><span class="event-main sub-line">清水 OUT 藤井→IN 井上</span></li>
+      <li><time>後半16分</time><span class="event-main sub-line">清水 OUT 小塚→IN 北川</span></li>
+      <li><time>後半22分</time><span class="event-main sub-line">清水 OUT 嶋本→IN オ セフン</span></li>
+      <li><time>後半27分</time><span class="event-main sub-line">鹿島 OUT ヤン→IN チャヴリッチ</span></li>
      </ul>
      <!-- スタメン表示 ここから。発表前は予想スタメン、発表後は見出しを公式先発メンバーに替え、両パネルの配置図を公式配置に差し替える -->
      <div class="home-lineup" id="home-lineup" data-lineup-state="official">
       <div class="home-lineup-head"><span class="home-lineup-title" id="home-lineup-title">公式先発メンバー</span></div>
-      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223-2035">▶ スタメンムービーを見る</a>
+      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223-2037">▶ スタメンムービーを見る</a>
       <div class="home-lineup-tabs" role="tablist" aria-label="スタメンの表示切り替え">
        <button type="button" role="tab" id="home-lineup-tab-kashima" data-lineup-tab="kashima" aria-selected="true" aria-controls="home-lineup-kashima">鹿島</button>
        <button type="button" role="tab" id="home-lineup-tab-shimizu" data-lineup-tab="shimizu" aria-selected="false" aria-controls="home-lineup-shimizu">清水</button>
@@ -687,7 +687,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <ul class="live-events">
       <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
-     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223-2035"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
+     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223-2037"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
     </div></div>
    </article>
   </div>
@@ -1111,8 +1111,8 @@ lineupTabButtons.forEach(b=>b.addEventListener("click",()=>showLineup(b.dataset.
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223-2035";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223-2035";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223-2037";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223-2037";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
