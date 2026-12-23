@@ -626,23 +626,27 @@
      (2026.12.23, Mercari Stadium), matching the Kashima tab's predicted
      line-up; replaced by the official XI once announced. Substitutes and
      the head coach follow the most recent official matchday squad.
-     x/y are the 4-4-2 kick-off coordinates (attacking toward the top),
-     left-to-right as in the Kashima tab:
-     Ogawa / Motosuna / Ueda / Tsukui, Matsumura / Bueno / Misao /
-     Yan Matheus, Yoshida / Leo Ceara. Every starter has a different
-     background plate and his own catchphrase. */
+     Announcement order is right-to-left within each line, as line-ups are
+     announced: GK Hayakawa; DF Tsukui / Ueda / Motosuna / Ogawa;
+     MF Yan Matheus / Misao / Bueno / Matsumura; FW Leo Ceara / Yoshida.
+     x/y are the 4-4-2 kick-off coordinates (attacking toward the top), so
+     on the formation board the right-hand players sit on the right:
+     DF right-to-left Tsukui (x86) / Ueda (x62) / Motosuna (x38) /
+     Ogawa (x14), MF Yan Matheus (x86) / Misao (x62) / Bueno (x38) /
+     Matsumura (x14), FW Leo Ceara (x68) / Yoshida (x32), GK centre.
+     Every starter has a different background plate and his own catchphrase. */
   const STARTERS = [
     { num: 1,  pos: 'GK', unit: 'GOALKEEPER', first: 'TOMOKI',    last: 'HAYAKAWA',  jp: '早川 友基', catch: '鹿島の絶対的守護神',            bg: 'torii',     x: 50, y: 88 },
-    { num: 7,  pos: 'DF', unit: 'DEFENDER',   first: 'RYOYA',     last: 'OGAWA',     jp: '小川 諒也', catch: '左足一本で好機を量産する',            bg: 'sunset',    x: 14, y: 66 },
-    { num: 35, pos: 'DF', unit: 'DEFENDER',   first: 'ANTHONY',   last: 'MOTOSUNA',  jp: '元砂 晏翔仁 ウデンバ', catch: '17歳、192cmの規格外', bg: 'magma',     x: 38, y: 68 },
-    { num: 55, pos: 'DF', unit: 'DEFENDER',   first: 'NAOMICHI',  last: 'UEDA',      jp: '植田 直通', catch: '空中戦で絶対に負けない',            bg: 'antler',    x: 62, y: 68 },
     { num: 23, pos: 'DF', unit: 'DEFENDER',   first: 'KEISUKE',   last: 'TSUKUI',    jp: '津久井 佳祐', catch: '危険を先読みするカバーリング',          bg: 'locker',    x: 86, y: 66 },
-    { num: 27, pos: 'MF', unit: 'MIDFIELDER', first: 'YUTA',      last: 'MATSUMURA', jp: '松村 優太', catch: '50m5秒8の縦への推進力',            bg: 'dawn',      x: 14, y: 38 },
-    { num: 8,  pos: 'MF', unit: 'MIDFIELDER', first: 'MATHEUS',   last: 'BUENO',     jp: 'マテウス・ブエノ', catch: '囲まれても失わないキープ力',     bg: 'laser',     x: 38, y: 42 },
-    { num: 6,  pos: 'MF', unit: 'MIDFIELDER', first: 'KENTO',     last: 'MISAO',     jp: '三竿 健斗', catch: '中盤で刈り取るボール奪取',            bg: 'tunnel',    x: 62, y: 42 },
+    { num: 55, pos: 'DF', unit: 'DEFENDER',   first: 'NAOMICHI',  last: 'UEDA',      jp: '植田 直通', catch: '空中戦で絶対に負けない',            bg: 'antler',    x: 62, y: 68 },
+    { num: 35, pos: 'DF', unit: 'DEFENDER',   first: 'ANTHONY',   last: 'MOTOSUNA',  jp: '元砂 晏翔仁 ウデンバ', catch: '17歳、192cmの規格外', bg: 'magma',     x: 38, y: 68 },
+    { num: 7,  pos: 'DF', unit: 'DEFENDER',   first: 'RYOYA',     last: 'OGAWA',     jp: '小川 諒也', catch: '左足一本で好機を量産する',            bg: 'sunset',    x: 14, y: 66 },
     { num: 18, pos: 'MF', unit: 'MIDFIELDER', first: 'YAN',       last: 'MATHEUS',   jp: 'ヤン・マテウス', catch: '低い重心から一人で打開',          bg: 'pitch',     x: 86, y: 38 },
-    { num: 30, pos: 'FW', unit: 'FORWARD',    first: 'MINATO',    last: 'YOSHIDA',   jp: '吉田 湊海', catch: '16歳288日、史上最年少',            bg: 'lightning', x: 32, y: 14 },
-    { num: 9,  pos: 'FW', unit: 'FORWARD',    first: 'LEO',       last: 'CEARA',     jp: 'レオ・セアラ', catch: '21得点を挙げた得点王',           bg: 'flags',     x: 68, y: 14 }
+    { num: 6,  pos: 'MF', unit: 'MIDFIELDER', first: 'KENTO',     last: 'MISAO',     jp: '三竿 健斗', catch: '中盤で刈り取るボール奪取',            bg: 'tunnel',    x: 62, y: 42 },
+    { num: 8,  pos: 'MF', unit: 'MIDFIELDER', first: 'MATHEUS',   last: 'BUENO',     jp: 'マテウス・ブエノ', catch: '囲まれても失わないキープ力',     bg: 'laser',     x: 38, y: 42 },
+    { num: 27, pos: 'MF', unit: 'MIDFIELDER', first: 'YUTA',      last: 'MATSUMURA', jp: '松村 優太', catch: '50m5秒8の縦への推進力',            bg: 'dawn',      x: 14, y: 38 },
+    { num: 9,  pos: 'FW', unit: 'FORWARD',    first: 'LEO',       last: 'CEARA',     jp: 'レオ・セアラ', catch: '21得点を挙げた得点王',           bg: 'flags',     x: 68, y: 14 },
+    { num: 30, pos: 'FW', unit: 'FORWARD',    first: 'MINATO',    last: 'YOSHIDA',   jp: '吉田 湊海', catch: '16歳288日、史上最年少',            bg: 'lightning', x: 32, y: 14 }
   ];
   const SUBS = [
     { num: 21, pos: 'GK', en: 'TAIKI YAMADA',    jp: '山田 大樹', catch: '一投で反撃を始めるGK' },
@@ -758,8 +762,9 @@
     pitchNodes.appendChild(node);
     return node;
   });
-  /* Adjacent players in the predicted 4-4-2 (indices into STARTERS). */
-  const LINK_PAIRS = [[0,2],[0,3],[1,2],[2,3],[3,4],[1,5],[2,6],[3,7],[4,8],[5,6],[6,7],[7,8],[5,9],[6,9],[7,10],[8,10],[9,10],[6,10],[7,9]];
+  /* Adjacent players in the predicted 4-4-2 (indices into STARTERS,
+     which is in right-to-left announcement order). */
+  const LINK_PAIRS = [[0,3],[0,2],[4,3],[3,2],[2,1],[4,8],[3,7],[2,6],[1,5],[8,7],[7,6],[6,5],[8,10],[7,10],[6,9],[5,9],[10,9],[7,9],[6,10]];
   LINK_PAIRS.forEach(([a, b]) => {
     const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
     line.setAttribute('x1', STARTERS[a].x); line.setAttribute('y1', STARTERS[a].y);
