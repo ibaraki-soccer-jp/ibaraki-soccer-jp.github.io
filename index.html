@@ -477,7 +477,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .clubhead.kashima .meta{font-size:.92rem;line-height:1.55}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223a">
+<link rel="stylesheet" href="meikan/style.css?v=20261223b">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -558,7 +558,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <div class="live-head"><span class="live-badge">試合前</span><span class="live-updated">12月23日 更新</span></div>
      <ol class="live-steps" aria-label="試合の進行"><li>前半</li><li>前半終了</li><li>後半</li><li>試合終了</li></ol>
      <ul class="live-events">
-      <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
+      <li class="live-event-note"><span>予想スタメンは鹿島タブの次の試合の分析に載せています。公式先発メンバーは17時ごろの発表で置き換えます。</span></li>
      </ul>
      <p class="live-note">鹿島はリーグ戦2連勝で8位、勝ち点31です。鈴木優磨は左第五中足骨骨折で清水戦を欠場します。治療期間は非公表です。天皇杯は準決勝進出を懸けて清水と対戦します。</p>
     </div></div>
@@ -636,6 +636,27 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
    <div class="row"><span class="date">清水</span><span class="match">ジャーメイン良</span><span>J1で5得点。3試合連続で得点しています。</span></div>
    <div class="row"><span class="date">清水</span><span class="match">北川航也</span><span>福岡戦でジャーメイン良の得点をアシストしました。</span></div>
   </div>
+  <h3>予想スタメン</h3>
+  <p class="note">公式発表ではありません。鹿島はワ―サカの予想をもとにしています。ワ―サカの予想では前線に鈴木優磨が入っていますが、鈴木優磨は左第五中足骨骨折で欠場するため、東京ヴェルディ戦でレオ セアラと組んだ吉田湊海に置き換えています。清水はフットボールチャンネル（12月23日）の予想をもとにしています。公式先発メンバーが17時ごろに発表されたら、この予想を公式メンバーに置き換えます。</p>
+  <h3>鹿島の予想スタメン</h3>
+  <p class="note">4-4-2の予想です。</p>
+  <div class="pitch"><div class="lineup">
+   <div class="formation">4-4-2</div>
+   <div class="line"><span>レオ セアラ</span><span>吉田湊海</span></div>
+   <div class="line"><span>松村優太</span><span>マテウス<br>ブエノ</span><span>柴崎岳</span><span>ヤン<br>マテウス</span></div>
+   <div class="line"><span>小川諒也</span><span>津久井佳祐</span><span style="font-size:.78rem">元砂晏翔仁<br>ウデンバ</span><span>植田直通</span></div>
+   <div class="line"><span>早川友基</span></div>
+  </div></div>
+  <h3>清水エスパルスの予想スタメン</h3>
+  <p class="note">3-4-2-1の予想です。</p>
+  <div class="pitch"><div class="lineup">
+   <div class="formation">3-4-2-1</div>
+   <div class="line"><span>ジャーメイン良</span></div>
+   <div class="line"><span>小塚和季</span><span>嶋本悠大</span></div>
+   <div class="line"><span>カピシャーバ</span><span>小泉慶</span><span>弓場将輝</span><span>井上健太</span></div>
+   <div class="line"><span>須貝英大</span><span>パク<br>スンウク</span><span style="font-size:.78rem">マテウス<br>ブルネッティ</span></div>
+   <div class="line"><span>梅田透吾</span></div>
+  </div></div>
  </section>
  <section>
   <h2>前の試合結果</h2>
@@ -967,8 +988,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223a";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223a";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223b";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223b";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
