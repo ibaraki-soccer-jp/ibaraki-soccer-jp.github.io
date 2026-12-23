@@ -552,7 +552,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .home-lineup .lineup .line span{font-size:.82rem;padding:.3rem .28rem;letter-spacing:-.02em}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223-2055">
+<link rel="stylesheet" href="meikan/style.css?v=20261224a">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -626,62 +626,16 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
   <h2>次の試合</h2>
   <div class="duel">
    <article class="side kashima"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-stag"/></svg>
-    <div><div class="club">鹿島アントラーズ</div><div class="when">12月23日 19:00</div><div class="venue">メルカリスタジアム</div></div>
-    <div><div class="fixture">vs 清水エスパルス</div><div class="count">天皇杯準々決勝</div>
+    <div><div class="club">鹿島アントラーズ</div><div class="when">12月27日 15:05</div><div class="venue">フクダ電子アリーナ</div></div>
+    <div><div class="fixture">vs 横浜FC</div><div class="count">天皇杯準決勝</div>
     <!-- 速報・途中経過 鹿島 data-live-state は before/live/halftime/second-half/finished で更新する -->
-    <div class="live-progress" id="live-kashima" data-club="kashima" data-live-state="finished" aria-label="清水対鹿島の試合結果">
-     <div class="live-head"><span class="live-badge">試合終了</span><span class="live-updated">12月23日 20:55 更新</span></div>
-     <div class="live-scoreboard" aria-label="清水エスパルス 0対2 鹿島アントラーズ">
-      <div class="live-team"><span class="live-team-name">清水</span></div>
-      <div class="live-score"><span>0</span><span class="live-score-sep">対</span><span>2</span></div>
-      <div class="live-team"><span class="live-team-name">鹿島</span></div>
-     </div>
-     <ol class="live-steps" aria-label="試合の進行"><li class="done">前半</li><li class="done">前半終了</li><li class="done">後半</li><li class="done current">試合終了</li></ol>
-     <ul class="live-events" aria-label="試合経過">
-      <li><time>前半37分</time><span><span class="event-kind">警告</span><span class="event-main">ジャーメイン良（清水）</span></span></li>
-      <li><time>前半終了</time><span class="event-main">清水エスパルス 0対0 鹿島</span></li>
-      <li><time>後半9分</time><span class="goal"><span class="event-kind goal-kind">得点</span><span class="goal-scorer">レオ セアラ（鹿島）</span><span class="goal-score">清水エスパルス 0対1 鹿島</span></span></li>
-      <li><time>後半16分</time><span class="event-main sub-line">清水 OUT 藤井→IN 井上</span></li>
-      <li><time>後半16分</time><span class="event-main sub-line">清水 OUT 小塚→IN 北川</span></li>
-      <li><time>後半22分</time><span class="event-main sub-line">清水 OUT 嶋本→IN オ セフン</span></li>
-      <li><time>後半27分</time><span class="event-main sub-line">鹿島 OUT ヤン→IN チャヴリッチ</span></li>
-      <li><time>後半34分</time><span class="goal"><span class="event-kind goal-kind">得点</span><span class="goal-scorer">チャヴリッチ（鹿島）</span><span class="goal-score">清水エスパルス 0対2 鹿島</span></span></li>
-      <li><time>後半35分</time><span class="event-main sub-line">鹿島 OUT 吉田→IN 林</span></li>
-      <li><time>後半35分</time><span class="event-main sub-line">清水 OUT カピシャーバ→IN 日髙</span></li>
-      <li><time>後半35分</time><span class="event-main sub-line">清水 OUT 本多→IN パク</span></li>
-      <li><time>後半42分</time><span class="event-main sub-line">鹿島 OUT 松村→IN 関川</span></li>
-      <li><time>後半42分</time><span class="event-main sub-line">鹿島 OUT ブエノ→IN 植田</span></li>
-      <li><time>試合終了</time><span class="event-main">清水エスパルス 0対2 鹿島</span></li>
+    <div class="live-progress" id="live-kashima" data-club="kashima" data-live-state="before" aria-label="鹿島対横浜FCの途中経過">
+     <div class="live-head"><span class="live-badge">試合前</span><span class="live-updated">12月24日 更新</span></div>
+     <ol class="live-steps" aria-label="試合の進行"><li>前半</li><li>前半終了</li><li>後半</li><li>試合終了</li></ol>
+     <ul class="live-events">
+      <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
-     <!-- スタメン表示 ここから。発表前は予想スタメン、発表後は見出しを公式先発メンバーに替え、両パネルの配置図を公式配置に差し替える -->
-     <div class="home-lineup" id="home-lineup" data-lineup-state="official">
-      <div class="home-lineup-head"><span class="home-lineup-title" id="home-lineup-title">公式先発メンバー</span></div>
-      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223-2055">▶ スタメンムービーを見る</a>
-      <div class="home-lineup-tabs" role="tablist" aria-label="スタメンの表示切り替え">
-       <button type="button" role="tab" id="home-lineup-tab-kashima" data-lineup-tab="kashima" aria-selected="true" aria-controls="home-lineup-kashima">鹿島</button>
-       <button type="button" role="tab" id="home-lineup-tab-shimizu" data-lineup-tab="shimizu" aria-selected="false" aria-controls="home-lineup-shimizu">清水</button>
-      </div>
-      <div class="home-lineup-panel active" role="tabpanel" id="home-lineup-kashima" aria-labelledby="home-lineup-tab-kashima">
-       <div class="pitch"><div class="lineup">
-        <div class="formation">4-4-2</div>
-        <div class="line"><span>吉田湊海</span><span>レオ セアラ</span></div>
-        <div class="line"><span>松村優太</span><span>マテウス<br>ブエノ</span><span>三竿健斗</span><span>ヤン<br>マテウス</span></div>
-        <div class="line"><span>小川諒也</span><span style="font-size:.72rem">元砂晏翔仁<br>ウデンバ</span><span>千田海人</span><span>津久井佳祐</span></div>
-        <div class="line"><span>早川友基</span></div>
-       </div></div>
-      </div>
-      <div class="home-lineup-panel" role="tabpanel" id="home-lineup-shimizu" aria-labelledby="home-lineup-tab-shimizu" hidden>
-       <div class="pitch"><div class="lineup">
-        <div class="formation">3-4-2-1</div>
-        <div class="line"><span>ジャーメイン良</span></div>
-        <div class="line"><span>小塚和季</span><span>嶋本悠大</span></div>
-        <div class="line"><span>カピシャーバ</span><span>小泉慶</span><span>弓場将輝</span><span>藤井智也</span></div>
-        <div class="line"><span style="font-size:.72rem">マテウス<br>ブルネッティ</span><span>本多勇喜</span><span>須貝英大</span></div>
-        <div class="line"><span>梅田透吾</span></div>
-       </div></div>
-      </div>
-     </div>
-     <!-- スタメン表示 ここまで -->
+     <a class="home-lineup-movie" href="movie/?v=20261224a"><span>▶ 12月23日 清水戦のスタメンムービー</span></a>
     </div></div>
    </article>
    <article class="side mito"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-dragon"/></svg>
@@ -689,12 +643,12 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
     <div><div class="fixture">vs 鹿島アントラーズ</div><div class="count">J1第21節</div>
     <!-- 速報・途中経過 水戸 data-live-state は before/live/halftime/second-half/finished で更新する -->
     <div class="live-progress" id="live-mito" data-club="mito" data-live-state="before" aria-label="鹿島対水戸の途中経過">
-     <div class="live-head"><span class="live-badge">試合前</span><span class="live-updated">12月23日 更新</span></div>
+     <div class="live-head"><span class="live-badge">試合前</span><span class="live-updated">12月24日 更新</span></div>
      <ol class="live-steps" aria-label="試合の進行"><li>前半</li><li>前半終了</li><li>後半</li><li>試合終了</li></ol>
      <ul class="live-events">
       <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
-     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223-2055"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
+     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261224a"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
     </div></div>
    </article>
   </div>
@@ -704,19 +658,20 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
   <div class="columns">
    <div>
     <h3 class="tag-k">鹿島</h3>
-    <p class="big">天皇杯準々決勝は清水エスパルスに2対0で勝ち、準決勝へ進みました。</p>
-    <p>後半9分にレオ セアラ、後半34分にチャヴリッチが得点しました。12月27日15時05分からの準決勝では、フクダ電子アリーナで横浜F・マリノスと横浜FCの勝者と対戦します。</p>
+    <p class="big">天皇杯準決勝は12月27日15時05分、フクダ電子アリーナで横浜FCと対戦します。</p>
+    <p>鹿島は準々決勝で清水エスパルスに2対0で勝ちました。横浜FCは横浜F・マリノスに2対1で逆転勝ちし、クラブ史上初めて準決勝へ進みました。後半7分の窪田稜と後半19分のルキアンの得点は、どちらも新保海鈴のアシストから生まれました。</p>
    </div>
    <div>
     <h3 class="tag-m">水戸</h3>
     <p class="big">次の試合は2027年2月13日のJ1第21節、相手は鹿島アントラーズです。</p>
-    <p>水戸は16位、勝ち点21で年内のリーグ戦を終えました。直近6試合は3勝3分けで負けていません。鹿島は8位、勝ち点31で、レオ セアラがJ1で15得点と得点ランキング首位です。年明けの茨城ダービーが後半戦の初戦になります。</p>
+    <p>水戸は16位、勝ち点21で年内のリーグ戦を終えました。直近6試合は3勝3分けで負けていません。真瀬拓海は12月23日に京都サンガF.C.へ完全移籍することが発表されました。鹿島は8位、勝ち点31で、レオ セアラがJ1で15得点と得点ランキング首位です。</p>
    </div>
   </div>
  </section>
  <section>
   <h2>最近の結果</h2>
   <div class="rows">
+   <div class="row"><span class="date">12月23日 天皇杯</span><span class="match">清水エスパルス vs <span class="tag-k">鹿島</span></span><span class="score">0対2</span></div>
    <div class="row"><span class="date">12月19日</span><span class="match"><span class="tag-k">鹿島</span> vs 東京ヴェルディ</span><span class="score">2対1</span></div>
    <div class="row"><span class="date">12月19日</span><span class="match"><span class="tag-m">水戸</span> vs FC東京</span><span class="score">0対0</span></div>
    <div class="row"><span class="date">12月16日</span><span class="match"><span class="tag-k">鹿島</span> vs 町田</span><span class="score">1対0</span></div>
@@ -741,23 +696,25 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  <h3>直近5試合（右が新しい試合）</h3>
  <div class="form" aria-label="直近5試合は引き分け、負け、負け、勝ち、勝ち"><span class="D">分け</span><span class="L">敗</span><span class="L">敗</span><span class="W">勝</span><span class="W">勝</span></div>
  <section>
-  <h2>試合結果速報</h2>
-  <p class="big matchhead"><span>試合終了</span><span>清水エスパルス 0対2 鹿島</span></p>
-  <p>天皇杯準々決勝はメルカリスタジアムで行われ、後半9分にレオ セアラが先制し、後半34分に途中出場のチャヴリッチが追加点を決め、清水エスパルス 0対2 鹿島で試合終了しました。鹿島は天皇杯準決勝へ進みました。清水は後半16分に井上健太と北川航也、後半22分にオ セフン、後半35分に日髙華杜とパク スンウクを入れ、藤井智也と小塚和季、嶋本悠大、カピシャーバ、本多勇喜が退きました。鹿島は後半27分にチャヴリッチ、後半35分に林晴己、後半42分に関川郁万と植田直通を入れ、ヤン マテウスと吉田湊海、松村優太、マテウス ブエノが退きました。鹿島は12月9日の4回戦でセレッソ大阪に2対0で勝ち、準々決勝へ進みました。12月27日15時05分からの準決勝では、フクダ電子アリーナで横浜F・マリノスと横浜FCの勝者と対戦します。</p>
+  <h2>次の試合の分析</h2>
+  <p class="big matchhead"><span>12月27日 15:05</span><span>鹿島 vs 横浜FC</span></p>
+  <p>天皇杯準決勝がフクダ電子アリーナで行われます。勝てば2027年1月1日の決勝へ進みます。もう1試合の準決勝は柏レイソルとガンバ大阪の対戦です。</p>
+  <h3>前の試合結果</h3>
+  <p>12月23日の天皇杯準々決勝はメルカリスタジアムで行われ、後半9分にレオ セアラが先制し、後半34分に途中出場のチャヴリッチが追加点を決め、清水エスパルス 0対2 鹿島で試合終了しました。鹿島は天皇杯準決勝へ進みました。清水は後半16分に井上健太と北川航也、後半22分にオ セフン、後半35分に日髙華杜とパク スンウクを入れ、藤井智也と小塚和季、嶋本悠大、カピシャーバ、本多勇喜が退きました。鹿島は後半27分にチャヴリッチ、後半35分に林晴己、後半42分に関川郁万と植田直通を入れ、ヤン マテウスと吉田湊海、松村優太、マテウス ブエノが退きました。鹿島は12月9日の4回戦でセレッソ大阪に2対0で勝ち、準々決勝へ進みました。</p>
   <h3>順位の状況</h3>
-  <p>鹿島はJ1で8位、勝ち点31です。首位FC東京とは勝ち点14差があります。リーグ戦は2連勝で年内を終え、次は天皇杯で準決勝進出を目指します。</p>
+  <p>鹿島はJ1で8位、勝ち点31です。首位FC東京とは勝ち点14差があります。リーグ戦は2連勝で年内を終え、天皇杯でも準々決勝を勝って公式戦3連勝です。</p>
   <h3>鹿島の状態</h3>
-  <p>東京ヴェルディ戦ではレオ セアラが今季15得点目、松村優太が今季3得点目を決めました。鈴木優磨は12月13日の広島戦で負傷し、左第五中足骨骨折と診断されました。町田戦と東京ヴェルディ戦はメンバー外で、治療期間は非公表です。鬼木達監督は12月21日の取材で、鈴木不在でも東京ヴェルディ戦のような戦いをベースにしたいと話しました。清水戦は鈴木不在で臨みます。</p>
-  <h3>相手の清水エスパルス</h3>
-  <p>清水はJ1で15位、勝ち点23です。6勝5分け9敗で、18得点31失点です。12月19日の福岡戦は1対1で引き分け、ジャーメイン良が3試合連続の得点で今季5得点目を決めました。天皇杯4回戦では神戸とのPK戦を制して勝ち上がっています。</p>
+  <p>清水戦ではレオ セアラが後半9分に先制し、後半34分にはチャヴリッチの追加点をアシストしました。鈴木優磨は左第五中足骨骨折で清水戦もメンバー外でした。治療期間は非公表で、準決勝に出場できるかどうかは、まだ発表されていません。</p>
+  <h3>相手の横浜FC</h3>
+  <p>横浜FCはJ2のクラブで、天皇杯では8強に残った唯一のJ2勢でした。準々決勝では横浜F・マリノスに後半3分に先制されましたが、後半7分に窪田稜、後半19分にルキアンが得点して2対1で逆転勝ちし、クラブ史上初めて準決勝へ進みました。4回戦ではFC東京とのPK戦を制しています。</p>
   <h3>注目の選手</h3>
   <div class="rows">
-   <div class="row"><span class="date">鹿島</span><span class="match">レオ セアラ</span><span>J1で15得点。東京ヴェルディ戦でも先制点を決めました。</span></div>
-   <div class="row"><span class="date">鹿島</span><span class="match">松村優太</span><span>J1で3得点3アシスト。天皇杯4回戦でも得点しました。</span></div>
-   <div class="row"><span class="date">清水</span><span class="match">ジャーメイン良</span><span>J1で5得点。3試合連続で得点しています。</span></div>
-   <div class="row"><span class="date">清水</span><span class="match">北川航也</span><span>福岡戦でジャーメイン良の得点をアシストしました。</span></div>
+   <div class="row"><span class="date">鹿島</span><span class="match">レオ セアラ</span><span>J1で15得点。清水戦では先制点と追加点のアシストを記録しました。</span></div>
+   <div class="row"><span class="date">鹿島</span><span class="match">チャヴリッチ</span><span>清水戦で途中出場から後半34分に追加点を決めました。</span></div>
+   <div class="row"><span class="date">横浜FC</span><span class="match">ルキアン</span><span>横浜F・マリノス戦で後半19分に逆転の決勝点を決めました。</span></div>
+   <div class="row"><span class="date">横浜FC</span><span class="match">新保海鈴</span><span>横浜F・マリノス戦で2得点ともアシストしました。</span></div>
   </div>
-  <h3>公式先発メンバー</h3>
+  <h3>前の試合の公式先発メンバー</h3>
   <h3>鹿島の先発メンバー</h3>
   <p class="note">4-4-2です。</p>
   <div class="pitch"><div class="lineup">
@@ -785,7 +742,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
   <h3>順位の状況</h3>
   <p>鹿島は8位、勝ち点31です。首位のFC東京とは勝ち点14差があります。東京ヴェルディはJ2降格圏（18位以下）の18位、勝ち点18のままです。</p>
   <h3>鹿島の状態</h3>
-  <p>12月16日の町田戦に続く2連勝で、年内最後のリーグ戦を白星で終えました。きょう12月23日は天皇杯準々決勝・清水戦です。</p>
+  <p>12月16日の町田戦に続く2連勝で、年内最後のリーグ戦を白星で終えました。その後12月23日の天皇杯準々決勝でも清水エスパルスに勝ちました。</p>
   <h3>前の相手の東京ヴェルディ</h3>
   <p>東京ヴェルディは18位、勝ち点18です。4勝6分け10敗で、15得点30失点です。後半20分にオウンゴールで1点を返しましたが、同点には追いつけず2連敗となりました。</p>
   <p>東京ヴェルディは染野唯月と平尾勇人の2トップで臨み、森田晃樹のクロスがオウンゴールを誘いました。溝口修平は鹿島から期限付き移籍中のため出場できませんでした。</p>
@@ -844,12 +801,12 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
   <h2>欠場</h2>
 <p class="note">出場停止の選手はいません。</p>
 
-<div class="absence"><div><div class="player">鈴木優磨</div><div class="detail">左第五中足骨骨折。12月13日の広島戦で負傷し、16日の町田戦と19日の東京ヴェルディ戦はメンバー外でした。治療期間は非公表です。</div></div><span class="since">12月20日発表</span></div>
+<div class="absence"><div><div class="player">鈴木優磨</div><div class="detail">左第五中足骨骨折。12月13日の広島戦で負傷し、町田戦、東京ヴェルディ戦、天皇杯準々決勝の清水戦はメンバー外でした。治療期間は非公表です。</div></div><span class="since">12月20日発表</span></div>
 <div class="absence"><div><div class="player">樋口雄太</div><div class="detail">右腓骨骨折。11月7日のFC東京戦で負傷しました。</div></div><span class="since">11月12日発表</span></div>
 <div class="absence"><div><div class="player">キム テヒョン</div><div class="detail">右脛骨近位端骨折。10月24日の柏戦で負傷しました。</div></div><span class="since">10月29日発表</span></div>
 <div class="absence"><div><div class="player">安西幸輝</div><div class="detail">左膝前十字靭帯損傷。7月18日のキャンプで負傷しました。</div></div><span class="since">7月21日発表</span></div>
 <h3>次戦の欠場（相手）</h3>
-<p class="note">清水エスパルスの欠場者はまだ発表されていません。ジャーメイン良の警告累積による出場停止は2027年2月13日のJ1第21節が対象で、きょうの天皇杯は対象ではありません。</p>
+<p class="note">横浜FCの欠場者はまだ発表されていません。</p>
  </section>
 </div>
 
@@ -871,9 +828,9 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
   <h3>順位の状況</h3>
   <p>水戸は16位、勝ち点21です。J2降格圏（18位以下）にいる東京ヴェルディとは勝ち点3差です。直近6試合は3勝3分けで負けていません。</p>
   <h3>水戸の状態</h3>
-  <p>首位FC東京を無失点に抑え、年内のリーグ戦を残留圏の16位で終えました。木本恭生と渡邉新太がチーム最多タイの5得点です。真瀬拓海には京都サンガF.C.が正式オファーを提示したと報じられていますが、移籍が決まったわけではありません。</p>
+  <p>首位FC東京を無失点に抑え、年内のリーグ戦を残留圏の16位で終えました。木本恭生と渡邉新太がチーム最多タイの5得点です。真瀬拓海は12月23日に京都サンガF.C.へ完全移籍することが発表されました。今季のJ1では17試合に出場し1得点でした。</p>
   <h3>相手の鹿島アントラーズ</h3>
-  <p>鹿島は8位、勝ち点31です。9勝4分け7敗で、37得点33失点です。きょう12月23日に天皇杯準々決勝・清水戦を戦います。</p>
+  <p>鹿島は8位、勝ち点31です。9勝4分け7敗で、37得点33失点です。12月23日の天皇杯準々決勝では清水エスパルスに2対0で勝ち、12月27日の準決勝で横浜FCと対戦します。</p>
   <h3>注目の選手</h3>
   <div class="rows">
    <div class="row"><span class="date">水戸</span><span class="match">木本恭生</span><span>DFながらチーム最多タイの5得点。11月度の月間MVPを受賞しました。</span></div>
@@ -965,17 +922,17 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 <section>
 <h2>これからの試合</h2>
 <div class="rows">
-<div class="row"><span class="date">12月23日 19:00</span><span class="match">清水エスパルス vs <span class="tag-k">鹿島</span></span><span>天皇杯準々決勝（メルカリスタジアム）</span></div>
-<div class="row"><span class="date">12月27日 15:05</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯準決勝（フクダ電子アリーナ）</span></div>
+<div class="row"><span class="date">12月27日 15:05</span><span class="match"><span class="tag-k">鹿島</span> vs 横浜FC</span><span>天皇杯準決勝（フクダ電子アリーナ）</span></div>
 <div class="row"><span class="date">2027年1月1日 13:45</span><span class="match"><span class="tag-k">鹿島</span>が勝ち進んだ場合</span><span>天皇杯決勝（MUFGスタジアム）</span></div>
 <div class="row"><span class="date">2027年2月9日 19:00（日本時間）</span><span class="match">大田ハナ・シチズン vs <span class="tag-k">鹿島</span></span><span>AFCチャンピオンズリーグエリート（韓国・大田）</span></div>
 <div class="row"><span class="date">2027年2月13日 13:00</span><span class="match"><span class="tag-k">鹿島</span> vs <span class="tag-m">水戸</span></span><span>J1第21節（メルカリスタジアム）</span></div>
 </div>
-<p class="note">天皇杯準決勝と決勝は、鹿島が勝ち進んだ場合の日程です。決勝のMUFGスタジアムは国立競技場です。</p>
+<p class="note">天皇杯決勝は、鹿島が勝ち進んだ場合の日程です。決勝のMUFGスタジアムは国立競技場です。</p>
 </section>
 <section>
 <h2>最近の結果</h2>
 <div class="rows">
+<div class="row"><span class="date">12月23日 天皇杯</span><span class="match">清水エスパルス vs <span class="tag-k">鹿島</span></span><span class="score">0対2</span></div>
 <div class="row"><span class="date">12月19日</span><span class="match"><span class="tag-k">鹿島</span> vs 東京ヴェルディ</span><span class="score">2対1</span></div>
 <div class="row"><span class="date">12月19日</span><span class="match"><span class="tag-m">水戸</span> vs FC東京</span><span class="score">0対0</span></div>
 <div class="row"><span class="date">12月16日</span><span class="match"><span class="tag-k">鹿島</span> vs 町田</span><span class="score">1対0</span></div>
@@ -1029,8 +986,9 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 <section>
 <h2>ニュース</h2>
 <div id="news-list">
-<article class="newsitem"><div class="meta"><span class="tag-k">鹿島</span>　12月21日</div><a href="https://news.yahoo.co.jp/articles/515454498559ba314b1d37a1e5cffacee4585bf9" target="_blank" rel="noopener">鹿島　鈴木優磨不在も天皇杯4大会ぶり4強入りへ鬼木監督「出た選手の顔が見えるサッカーを」23日清水戦（スポニチ）</a><p>スポニチによると、鬼木達監督は12月21日の取材で、鈴木優磨不在の清水戦へ東京ヴェルディ戦のような戦いをベースにしたいと話しました。</p></article>
-<article class="newsitem"><div class="meta"><span class="tag-m">水戸</span>　12月21日</div><a href="https://news.yahoo.co.jp/articles/b08b905c221077305f601c8899be4b9c394e5f04" target="_blank" rel="noopener">京都が水戸DF真瀬拓海獲りへ　J1リーグ4位のスプリント回数誇る右サイドの矢（スポニチ）</a><p>スポニチによると、京都サンガF.C.が真瀬拓海の獲得に動いており、正式オファーを提示して交渉は細部を詰める段階と報じられています。移籍が決まったわけではありません。</p></article>
+<article class="newsitem"><div class="meta"><span class="tag-k">鹿島</span>　12月23日</div><a href="https://www.jleague.jp/news/article/35671/" target="_blank" rel="noopener">柏、Ｇ大阪、鹿島、横浜FCが4強進出。準決勝は12月27日に開催（Jリーグ公式）</a><p>鹿島は天皇杯準々決勝で清水エスパルスに2対0で勝ちました。12月27日の準決勝では、フクダ電子アリーナで横浜FCと対戦します。</p></article>
+<article class="newsitem"><div class="meta"><span class="tag-m">水戸</span>　12月23日</div><a href="https://www.jleague.jp/news/article/35678/" target="_blank" rel="noopener">水戸よりDF真瀬が完全移籍加入（京都、Jリーグ公式）</a><p>真瀬拓海が水戸ホーリーホックから京都サンガF.C.へ完全移籍することが発表されました。背番号は52です。今季のJ1では17試合に出場し1得点でした。</p></article>
+<article class="newsitem"><div class="meta"><span class="tag-k">鹿島</span>　12月23日</div><a href="https://news.yahoo.co.jp/articles/fc61984ab3c9e75a04487e5b4e37bee0d312260b" target="_blank" rel="noopener">鹿島　FWレオ・セアラが1得点1アシストと大車輪の活躍　清水に2対0で4大会ぶり4強入り（スポニチ）</a><p>スポニチによると、レオ セアラは後半9分に先制し、後半34分にチャヴリッチの追加点をアシストしました。鹿島加入後50得点に到達したと報じられています。</p></article>
 <article class="newsitem"><div class="meta"><span class="tag-k">鹿島</span>　12月20日</div><a href="https://www.antlers.co.jp/blogs/news/261220eva7xm" target="_blank" rel="noopener">鈴木 優磨選手 負傷のお知らせ</a><p>12月13日の広島戦で負傷し、左第五中足骨骨折と診断されました。治療期間は非公表です。</p></article>
 <article class="newsitem"><div class="meta"><span class="tag-k">鹿島</span>　12月19日</div><a href="https://www.sanspo.com/article/20261219-KLQX2BKX7VE5LBNSDZSSIA7TGI/" target="_blank" rel="noopener">鹿島、35周年マッチ飾る2―1白星　三竿健斗は団結力の薄れを反省</a><p>レオ セアラと松村優太の得点で東京ヴェルディに勝ち、リーグ戦2連勝で8位・勝ち点31です。</p></article>
 <article class="newsitem"><div class="meta"><span class="tag-m">水戸</span>　12月19日</div><a href="https://web.gekisaka.jp/news/jleague/detail/?465458-465458-fl" target="_blank" rel="noopener">首位FC東京は水戸守備陣をこじ開けられず、スコアレスドロー</a><p>水戸は首位を無失点に抑えて6戦無敗。16位・勝ち点21で年内のリーグ戦を終えました。</p></article>
@@ -1118,8 +1076,8 @@ lineupTabButtons.forEach(b=>b.addEventListener("click",()=>showLineup(b.dataset.
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223-2055";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223-2055";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261224a";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261224a";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
