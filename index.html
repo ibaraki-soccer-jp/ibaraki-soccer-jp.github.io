@@ -447,7 +447,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 /* タイトルページ試合速報・途中経過 */
 .live-progress{margin-top:1rem;background:rgb(0 0 0/.34);border:1px solid rgb(255 255 255/.5);border-radius:16px;padding:1rem 1rem .9rem;color:#fff;backdrop-filter:blur(2px)}
 .live-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
-.live-badge{display:inline-flex;align-items:center;gap:.45rem;padding:.28rem .8rem;border-radius:999px;background:#fff;color:#101318;font-size:.95rem;font-weight:900;letter-spacing:.04em;line-height:1.4}
+.live-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.38rem 1rem;border-radius:999px;background:#fff;color:#101318;font-size:1.08rem;font-weight:900;letter-spacing:.04em;line-height:1.4}
 .live-badge::before{content:"";width:.62rem;height:.62rem;border-radius:50%;background:#137a34;flex:none}
 .live-badge.is-live::before{background:#e01030;box-shadow:0 0 0 .28rem rgb(224 16 48/.28)}
 .live-updated{font-size:.88rem;font-weight:700;color:#eef2f8}
@@ -467,11 +467,29 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 .live-events .goal-scorer,.live-events .goal-score{display:block}
 .live-events .goal-score{font-weight:700;color:#eef2f8}
 .live-note{margin:.7rem 0 0;font-size:.95rem;font-weight:600;line-height:1.65;color:#f2f5fa;text-indent:0}
+.live-scoreboard{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.7rem;margin:.9rem 0 .3rem;padding:1rem .8rem;border-radius:16px;background:rgb(255 255 255/.97);color:#101318;text-align:center;box-shadow:0 10px 24px rgb(0 0 0/.22)}
+.live-team{display:grid;gap:.35rem;min-width:0;align-content:center}
+.live-team-name{font-size:1.18rem;font-weight:900;line-height:1.3;word-break:keep-all}
+.live-team-goals{font-size:.84rem;font-weight:700;line-height:1.5;color:#39424d}
+.live-team-goals span{display:block;white-space:nowrap}
+.live-score{display:flex;align-items:baseline;justify-content:center;gap:.4rem;font-size:3.6rem;font-weight:900;line-height:1;letter-spacing:.02em;white-space:nowrap}
+.live-score-sep{font-size:1rem;font-weight:900;color:#5a6572}
+.live-events .event-kind{display:inline-block;margin-right:.45rem;padding:.04rem .55rem;border-radius:999px;background:#fff;color:#101318;font-size:.78rem;font-weight:900;line-height:1.55;vertical-align:.1em;white-space:nowrap}
+.live-events .goal-kind{background:#ffd23f}
+.live-events .sub-kind{background:#c7e7ff}
+.live-events .event-main{font-weight:900;white-space:nowrap}
+.live-events .sub-in,.live-events .sub-out{display:block}
+.live-events .sub-out{font-weight:600;color:#e6edf6}
+.matchhead span:last-child{font-size:1.5em;line-height:1.3}
 @media (max-width:760px){
  .live-progress{padding:.9rem .75rem .85rem}
  .live-steps li{font-size:.8rem}
  .live-events li{grid-template-columns:minmax(4.15rem,max-content) minmax(0,1fr);gap:.5rem;font-size:.92rem}
  .live-events time{font-size:.8rem;padding:.08rem .4rem}
+ .live-scoreboard{gap:.4rem;padding:.9rem .45rem}
+ .live-team-name{font-size:1.05rem}
+ .live-team-goals{font-size:.78rem}
+ .live-score{font-size:3rem;gap:.3rem}
 }
 
 
@@ -534,7 +552,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .home-lineup .lineup .line span{font-size:.82rem;padding:.3rem .28rem;letter-spacing:-.02em}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223-2011">
+<link rel="stylesheet" href="meikan/style.css?v=20261223-2021">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -612,12 +630,24 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
     <div><div class="fixture">vs 清水エスパルス</div><div class="count">天皇杯準々決勝</div>
     <!-- 速報・途中経過 鹿島 data-live-state は before/live/halftime/second-half/finished で更新する -->
     <div class="live-progress" id="live-kashima" data-club="kashima" data-live-state="second-half" aria-label="清水対鹿島の途中経過">
-     <div class="live-head"><span class="live-badge is-live">後半 8分</span><span class="live-updated">12月23日 20:11 更新</span></div>
+     <div class="live-head"><span class="live-badge is-live">後半 17分</span><span class="live-updated">12月23日 20:20 更新</span></div>
+     <div class="live-scoreboard" aria-label="清水エスパルス 0対1 鹿島アントラーズ">
+      <div class="live-team"><span class="live-team-name">清水</span><span class="live-team-goals">得点なし</span></div>
+      <div class="live-score"><span>0</span><span class="live-score-sep">対</span><span>1</span></div>
+      <div class="live-team"><span class="live-team-name">鹿島</span><span class="live-team-goals"><span>後半9分</span><span>レオ セアラ</span></span></div>
+     </div>
      <ol class="live-steps" aria-label="試合の進行"><li class="done">前半</li><li class="done">前半終了</li><li class="current">後半</li><li>試合終了</li></ol>
+     <ul class="live-events" aria-label="試合経過">
+      <li><time>前半37分</time><span><span class="event-kind">警告</span><span class="event-main">ジャーメイン良（清水）</span></span></li>
+      <li><time>前半終了</time><span class="event-main">清水エスパルス 0対0 鹿島</span></li>
+      <li><time>後半9分</time><span class="goal"><span class="event-kind goal-kind">得点</span><span class="goal-scorer">レオ セアラ（鹿島）</span><span class="goal-score">清水エスパルス 0対1 鹿島</span></span></li>
+      <li><time>後半16分</time><span><span class="event-kind sub-kind">交代</span><span class="sub-in">井上健太（清水）が入る</span><span class="sub-out">藤井智也が退く</span></span></li>
+      <li><time>後半16分</time><span><span class="event-kind sub-kind">交代</span><span class="sub-in">北川航也（清水）が入る</span><span class="sub-out">小塚和季が退く</span></span></li>
+     </ul>
      <!-- スタメン表示 ここから。発表前は予想スタメン、発表後は見出しを公式先発メンバーに替え、両パネルの配置図を公式配置に差し替える -->
      <div class="home-lineup" id="home-lineup" data-lineup-state="official">
       <div class="home-lineup-head"><span class="home-lineup-title" id="home-lineup-title">公式先発メンバー</span></div>
-      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223-2011">▶ スタメンムービーを見る</a>
+      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223-2021">▶ スタメンムービーを見る</a>
       <div class="home-lineup-tabs" role="tablist" aria-label="スタメンの表示切り替え">
        <button type="button" role="tab" id="home-lineup-tab-kashima" data-lineup-tab="kashima" aria-selected="true" aria-controls="home-lineup-kashima">鹿島</button>
        <button type="button" role="tab" id="home-lineup-tab-shimizu" data-lineup-tab="shimizu" aria-selected="false" aria-controls="home-lineup-shimizu">清水</button>
@@ -643,7 +673,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
       </div>
      </div>
      <!-- スタメン表示 ここまで -->
-     <p class="live-note">後半8分、清水エスパルス 0対0 鹿島です。鈴木優磨は左第五中足骨骨折で清水戦を欠場しています。</p>
+     <p class="live-note">鈴木優磨は左第五中足骨骨折で清水戦を欠場しています。</p>
     </div></div>
    </article>
    <article class="side mito"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-dragon"/></svg>
@@ -657,7 +687,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
       <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
      <p class="live-note">水戸は16位、勝ち点21で年内のリーグ戦を終えました。次の試合は2027年2月13日のJ1第21節、鹿島アントラーズ戦です。</p>
-     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223-2011"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
+     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223-2021"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
     </div></div>
    </article>
   </div>
@@ -705,8 +735,8 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  <div class="form" aria-label="直近5試合は引き分け、負け、負け、勝ち、勝ち"><span class="D">分け</span><span class="L">敗</span><span class="L">敗</span><span class="W">勝</span><span class="W">勝</span></div>
  <section>
   <h2>試合速報</h2>
-  <p class="big matchhead"><span>後半 8分</span><span>清水エスパルス 0対0 鹿島</span></p>
-  <p>天皇杯準々決勝はメルカリスタジアムで行われ、後半8分、清水エスパルス 0対0 鹿島です。鹿島は12月9日の4回戦でセレッソ大阪に2対0で勝ち、準々決勝へ進みました。勝てば12月27日の準決勝で横浜F・マリノスと横浜FCの勝者と対戦します。</p>
+  <p class="big matchhead"><span>後半 17分</span><span>清水エスパルス 0対1 鹿島</span></p>
+  <p>天皇杯準々決勝はメルカリスタジアムで行われ、後半9分にレオ セアラが先制し、清水エスパルス 0対1 鹿島です。清水は後半16分に井上健太と北川航也を入れ、藤井智也と小塚和季が退きました。鹿島は12月9日の4回戦でセレッソ大阪に2対0で勝ち、準々決勝へ進みました。勝てば12月27日の準決勝で横浜F・マリノスと横浜FCの勝者と対戦します。</p>
   <h3>順位の状況</h3>
   <p>鹿島はJ1で8位、勝ち点31です。首位FC東京とは勝ち点14差があります。リーグ戦は2連勝で年内を終え、次は天皇杯で準決勝進出を目指します。</p>
   <h3>鹿島の状態</h3>
@@ -1081,8 +1111,8 @@ lineupTabButtons.forEach(b=>b.addEventListener("click",()=>showLineup(b.dataset.
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223-2011";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223-2011";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223-2021";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223-2021";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
