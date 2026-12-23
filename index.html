@@ -500,7 +500,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .home-lineup .lineup .line span{font-size:.82rem;padding:.3rem .28rem;letter-spacing:-.02em}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223n">
+<link rel="stylesheet" href="meikan/style.css?v=20261223o">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -583,7 +583,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <!-- スタメン表示 ここから。発表前は予想スタメン、発表後は見出しを公式先発メンバーに替え、両パネルの配置図を公式配置に差し替える -->
      <div class="home-lineup" id="home-lineup" data-lineup-state="predicted">
       <div class="home-lineup-head"><span class="home-lineup-title" id="home-lineup-title">予想スタメン</span></div>
-      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223n">▶ 予想スタメンムービーを見る</a>
+      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223o">▶ 予想スタメンムービーを見る</a>
       <div class="home-lineup-tabs" role="tablist" aria-label="スタメンの表示切り替え">
        <button type="button" role="tab" id="home-lineup-tab-kashima" data-lineup-tab="kashima" aria-selected="true" aria-controls="home-lineup-kashima">鹿島</button>
        <button type="button" role="tab" id="home-lineup-tab-shimizu" data-lineup-tab="shimizu" aria-selected="false" aria-controls="home-lineup-shimizu">清水</button>
@@ -623,7 +623,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
       <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
      <p class="live-note">水戸は16位、勝ち点21で年内のリーグ戦を終えました。次の試合は2027年2月13日のJ1第21節、鹿島アントラーズ戦です。</p>
-     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223n"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
+     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223o"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
     </div></div>
    </article>
   </div>
@@ -1002,7 +1002,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
 <h2>ゲーム</h2>
 <p class="big">IBARAKI FOOTBALL LEGEND ROAD</p>
 <p>茨城のサッカーを題材にしたゲームです。</p>
-<p><a class="gamelink" href="https://ibaraki-legend-road.github.io/" target="_blank" rel="noopener">IBARAKI FOOTBALL LEGEND ROADを開く</a></p>
+<p><a class="gamelink" href="https://ibaraki-soccer-lab.github.io/legend-road/" target="_blank" rel="noopener">IBARAKI FOOTBALL LEGEND ROADを開く</a></p>
 <p class="big">J1クラブ経営シミュレーター</p>
 <p>監督としてJ1のクラブを率いるゲームです。全20クラブの登録選手と、全38節の日程を使います。</p>
 <p><a class="gamelink" href="https://j1-club-sim-lab.github.io/" target="_blank" rel="noopener">J1クラブ経営シミュレーターを開く</a></p>
@@ -1047,8 +1047,8 @@ lineupTabButtons.forEach(b=>b.addEventListener("click",()=>showLineup(b.dataset.
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223n";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223n";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223o";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223o";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
