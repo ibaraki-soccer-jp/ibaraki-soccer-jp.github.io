@@ -2,6 +2,40 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<script>
+/* ibaraki-fresh-check: ホーム画面版でも開くたびに最新版か確認し、古ければ読み直す */
+(function(){
+ var last=0;
+ function currentVersion(){
+  var l=document.querySelector('link[href*="meikan/style.css?v="]');
+  if(!l)return null;
+  var m=l.getAttribute('href').match(/[?&]v=([^&]+)/);
+  return m?decodeURIComponent(m[1]):null;
+ }
+ function check(){
+  var now=Date.now();
+  if(now-last<30000)return;
+  last=now;
+  fetch(location.pathname+'?probe='+now,{cache:'no-store'})
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+   .then(function(html){
+    var m=html.match(/meikan\/style\.css\?v=([^"'&]+)/);
+    if(!m)return;
+    var latest=decodeURIComponent(m[1]);
+    var cur=currentVersion();
+    var params=new URLSearchParams(location.search);
+    if(cur&&latest!==cur&&params.get('v')!==latest){
+     location.replace(location.pathname+'?v='+encodeURIComponent(latest)+'&fresh='+now+location.hash);
+    }
+   }).catch(function(){});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',check);else check();
+ window.addEventListener('pageshow',function(e){if(e.persisted){last=0;check();}});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check();});
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>茨城のサッカー｜鹿島アントラーズと水戸ホーリーホック</title>
@@ -500,7 +534,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .home-lineup .lineup .line span{font-size:.82rem;padding:.3rem .28rem;letter-spacing:-.02em}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223-1950">
+<link rel="stylesheet" href="meikan/style.css?v=20261223-2005">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -583,7 +617,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <!-- スタメン表示 ここから。発表前は予想スタメン、発表後は見出しを公式先発メンバーに替え、両パネルの配置図を公式配置に差し替える -->
      <div class="home-lineup" id="home-lineup" data-lineup-state="official">
       <div class="home-lineup-head"><span class="home-lineup-title" id="home-lineup-title">公式先発メンバー</span></div>
-      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223-1950">▶ スタメンムービーを見る</a>
+      <a class="home-lineup-movie" id="home-lineup-movie" href="movie/?v=20261223-2005">▶ スタメンムービーを見る</a>
       <div class="home-lineup-tabs" role="tablist" aria-label="スタメンの表示切り替え">
        <button type="button" role="tab" id="home-lineup-tab-kashima" data-lineup-tab="kashima" aria-selected="true" aria-controls="home-lineup-kashima">鹿島</button>
        <button type="button" role="tab" id="home-lineup-tab-shimizu" data-lineup-tab="shimizu" aria-selected="false" aria-controls="home-lineup-shimizu">清水</button>
@@ -623,7 +657,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
       <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
      <p class="live-note">水戸は16位、勝ち点21で年内のリーグ戦を終えました。次の試合は2027年2月13日のJ1第21節、鹿島アントラーズ戦です。</p>
-     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223-1950"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
+     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261223-2005"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
     </div></div>
    </article>
   </div>
@@ -1047,8 +1081,8 @@ lineupTabButtons.forEach(b=>b.addEventListener("click",()=>showLineup(b.dataset.
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223-1950";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223-1950";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223-2005";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223-2005";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
