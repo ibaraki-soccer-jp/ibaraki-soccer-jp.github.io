@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<link rel="icon" href="data:," />
+<title>水戸ホーリーホック vs FC東京 — 明治安田J1リーグ第20節 STARTING XI MOVIE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+<script>
+  window.__LITE = window.matchMedia('(max-width: 900px)').matches ||
+    (window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 1180px)').matches);
+  if (window.__LITE) document.documentElement.classList.add('lite');
+</script>
+<style>
+  :root {
+    --crimson: #0052A5;
+    --cyan: #38E0FF;
+    --navy: #030814;
+    --gold: #F5D76E;
+    --ink: #E8FCFF;
+    --safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+    background: #02060F; color: var(--ink);
+    font-family: 'Oswald', 'Noto Sans JP', sans-serif;
+    user-select: none; touch-action: manipulation;
+  }
+  #viewport {
+    position: fixed; inset: 0; width: 100dvw; height: 100dvh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: #02060F;
+  }
+  #stage {
+    position: relative; flex: none; overflow: hidden; background: var(--navy);
+    width: min(100dvw, 56.25dvh); height: 100dvh; container-type: size;
+  }
+
+  /* ---------- background plates ---------- */
+  #bgWrap { position: absolute; inset: -4cqh -4cqw; z-index: 1; will-change: transform; }
+  .bg-plate { position: absolute; inset: 0; opacity: 0; transition: opacity .55s ease; background: var(--navy); }
+  .bg-plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  #bgShade {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(3,8,20,.72) 0%, transparent 20%, transparent 58%, rgba(3,8,20,.9) 100%),
+      linear-gradient(90deg, rgba(3,8,20,.5) 0%, transparent 42%, transparent 72%, rgba(3,8,20,.38) 100%);
+  }
+  #atmosphere {
+    position: absolute; inset: 0; z-index: 3; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 42%, transparent 36%, rgba(5,13,24,.72) 100%);
+  }
+  #beatGlow {
+    position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle at 50% 108%, rgba(0,82,165,.5), transparent 62%);
+  }
+
+  /* ---------- broadcast HUD ---------- */
+  .hud {
+    position: absolute; left: 0; right: 0; z-index: 40; pointer-events: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 3cqw;
+    padding: 0 4.5cqw; font-family: 'Oswald', sans-serif; font-weight: 600;
+    letter-spacing: .14em; text-shadow: 0 2px 10px rgba(0,0,0,.9); white-space: nowrap;
+  }
+  #hudTop {
+    top: 0; padding-top: calc(max(env(safe-area-inset-top, 0px), 1.4cqh));
+    padding-bottom: 1.5cqh; font-size: 2.65cqw;
+    background: linear-gradient(180deg, rgba(3,8,20,.88), transparent);
+  }
+  #hudTop .venue { color: var(--gold); }
+  #hudTop .venue-location {
+    display: inline-flex; align-items: center; gap: 1.1cqw; color: #fff;
+    font-family: 'Noto Sans JP', sans-serif; font-weight: 900; letter-spacing: .18em;
+  }
+  #hudTop .venue-location svg { width: 2.9cqw; height: 2.9cqw; flex: none; fill: var(--gold); filter: drop-shadow(0 2px 6px rgba(0,0,0,.9)); }
+  #hudBottom {
+    bottom: calc(var(--safe-bottom) + 8.2cqh); padding-top: 1.4cqh; padding-bottom: 1.2cqh;
+    font-size: 2.55cqw; letter-spacing: .08em; background: linear-gradient(0deg, rgba(3,8,20,.9), transparent);
+  }
+  #hudBottom .kick { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 3.7cqw; letter-spacing: .1em; }
+  #ledRibbon {
+    position: absolute; left: 0; right: 0; z-index: 41; overflow: hidden; pointer-events: none;
+    bottom: calc(var(--safe-bottom) + 4.6cqh); height: 3.6cqh;
+    display: flex; align-items: center;
+    background: linear-gradient(90deg, #00264D, var(--crimson) 22%, #00264D 55%, var(--crimson) 82%, #00264D);
+    border-top: 1px solid rgba(245,215,110,.75); border-bottom: 1px solid rgba(245,215,110,.75);
+  }
+  #ledTrack {
+    display: flex; flex: none; white-space: nowrap; will-change: transform;
+    font-family: 'Bebas Neue', sans-serif; font-size: 3.5cqw; letter-spacing: .22em; color: #E8FCFF;
+    animation: ledScroll 18s linear infinite;
+  }
+  #ledTrack span { padding-right: 8cqw; }
+  @keyframes ledScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  body.paused #ledTrack, body.paused .spark { animation-play-state: paused; }
+
+  /* ---------- scenes ---------- */
+  .scene {
+    position: absolute; inset: 0; z-index: 20; opacity: 0; pointer-events: none;
+    padding: 10cqh 6cqw calc(var(--safe-bottom) + 15cqh);
+    will-change: opacity, transform;
+  }
+  .kicker {
+    font-family: 'Oswald', sans-serif; font-weight: 700; letter-spacing: .34em;
+    color: var(--gold); text-shadow: 0 2px 14px rgba(0,0,0,.9);
+  }
+
+  /* opening phrases */
+  #sceneOpening { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #openingKicker { font-size: 3.6cqw; margin-bottom: 3cqh; }
+  #openingPhrase {
+    font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 9.6cqw; white-space: nowrap; line-height: 1.42;
+    letter-spacing: .08em; text-shadow: 0 6px 34px rgba(0,0,0,.92), 0 0 42px rgba(0,82,165,.45);
+  }
+  #openingSub { margin-top: 3.4cqh; font-size: 3.4cqw; font-weight: 600; letter-spacing: .3em; color: rgba(255,255,255,.9); }
+  .opening-rule { width: 62cqw; height: 3px; margin-top: 3.4cqh; background: linear-gradient(90deg, transparent, var(--crimson), var(--gold), var(--crimson), transparent); }
+
+  /* match card */
+  #sceneMatch { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #matchLeague { font-size: 3.5cqw; line-height: 1.8; }
+  .match-emblem { width: 26cqw; height: auto; margin: 1.6cqh 0 .6cqh; filter: drop-shadow(0 10px 26px rgba(0,0,0,.72)) drop-shadow(0 0 22px rgba(56,224,255,.45)); }
+  .match-team {
+    font-family: 'Bebas Neue', sans-serif; font-size: 13.5cqw; line-height: .98; letter-spacing: .05em;
+    text-shadow: 0 10px 36px rgba(0,0,0,.92);
+  }
+  .match-team.away { font-size: 11.5cqw; }
+  .match-vs {
+    margin: 2.2cqh 0; padding: .7cqh 5cqw; font-family: 'Bebas Neue', sans-serif; font-size: 6cqw; letter-spacing: .2em;
+    color: var(--gold); border: 2px solid var(--gold); background: rgba(3,8,20,.72);
+    transform: skewX(-10deg);
+  }
+  #matchMeta {
+    margin-top: 3.6cqh; padding: 1.8cqh 5cqw; width: 88cqw;
+    background: linear-gradient(90deg, rgba(0,82,165,.9), rgba(3,8,20,.88));
+    border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    font-weight: 700; letter-spacing: .16em; line-height: 1.75; font-size: 3.8cqw;
+  }
+  #matchMeta .kick { font-family: 'Bebas Neue', sans-serif; font-size: 7cqw; color: var(--gold); letter-spacing: .14em; }
+
+  /* STARTING XI + countdown */
+  #sceneTitle { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #titleKicker { font-size: 3.6cqw; margin-bottom: 2.4cqh; }
+  #titleMain {
+    font-family: 'Bebas Neue', sans-serif; font-size: 18.5cqw; line-height: .92; letter-spacing: .05em;
+    text-shadow: 0 0 48px rgba(0,82,165,.75), 0 14px 40px rgba(0,0,0,.92);
+  }
+  #countdown {
+    min-height: 24cqh; display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif; font-size: 30cqw; line-height: 1; color: var(--gold);
+    text-shadow: 0 0 54px rgba(245,215,110,.55), 0 14px 42px rgba(0,0,0,.92);
+  }
+  #titleUnits { display: flex; gap: 3cqw; font-family: 'Bebas Neue', sans-serif; font-size: 5cqw; letter-spacing: .14em; }
+  #titleUnits span { padding: .5cqh 3.4cqw; border: 1px solid rgba(245,215,110,.65); background: rgba(3,8,20,.66); }
+
+  /* position bumper */
+  #sceneBumper { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  #bumperKicker { font-size: 3.6cqw; margin-bottom: 1.6cqh; }
+  #bumperPos {
+    font-family: 'Bebas Neue', sans-serif; font-size: 38cqw; line-height: .9; letter-spacing: .04em; color: #fff;
+    text-shadow: 0 0 56px rgba(0,82,165,.85), 0 16px 44px rgba(0,0,0,.94);
+  }
+  #bumperLabel { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 6.4cqw; letter-spacing: .34em; color: var(--gold); }
+  #bumperNums { margin-top: 2.6cqh; display: flex; flex-wrap: wrap; justify-content: center; gap: 2.4cqw; font-family: 'Bebas Neue', sans-serif; font-size: 7cqw; }
+  #bumperNums span { min-width: 13cqw; padding: .4cqh 2cqw; background: rgba(0,82,165,.88); border-bottom: 3px solid var(--gold); }
+
+  /* player spotlight */
+  #scenePlayer { padding: 0; overflow: hidden; }
+  .pl-bg-num {
+    position: absolute; left: -3cqw; top: 13cqh; z-index: 2; pointer-events: none;
+    font-family: 'Bebas Neue', sans-serif; font-size: 54cqw; line-height: .85;
+    color: rgba(245,215,110,.07); -webkit-text-stroke: 2px rgba(245,215,110,.34);
+    will-change: transform, opacity;
+  }
+  /* Official profile graphic in a diagonal-cut holographic broadcast frame:
+     cyan neon edge (the wrapper's clipped gradient showing around the inner
+     image), sized so the whole chest — club emblem included — stays inside. */
+  .pl-frame {
+    position: absolute; z-index: 6; right: 5cqw; top: 15.5cqh;
+    width: 64cqw; height: 45cqh; padding: 3px; pointer-events: none;
+    background: linear-gradient(150deg, var(--cyan), rgba(56,224,255,.25) 45%, var(--crimson) 80%, var(--cyan));
+    clip-path: polygon(9% 0, 100% 0, 100% 91%, 91% 100%, 0 100%, 0 9%);
+    filter: drop-shadow(0 18px 34px rgba(0,0,0,.65)) drop-shadow(0 0 24px rgba(56,224,255,.38));
+    will-change: transform, opacity;
+  }
+  .pl-frame img {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 16%;
+    clip-path: polygon(9% 0, 100% 0, 100% 91%, 91% 100%, 0 100%, 0 9%);
+  }
+  .pl-frame::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(56,224,255,.16), transparent 42%, transparent 72%, rgba(0,82,165,.28));
+  }
+  .spark {
+    position: absolute; z-index: 7; width: 1.5cqw; height: 1.5cqw; border-radius: 50%;
+    background: var(--cyan); box-shadow: 0 0 12px var(--cyan); pointer-events: none; opacity: 0;
+    animation: sparkFloat 2.6s ease-in-out infinite;
+  }
+  @keyframes sparkFloat {
+    0%, 100% { opacity: 0; transform: translate3d(0, 2.4cqh, 0) scale(.6); }
+    45% { opacity: .95; }
+    70% { opacity: .35; transform: translate3d(0, -3.4cqh, 0) scale(1.15); }
+  }
+  .pl-stage-tag {
+    position: absolute; z-index: 10; left: 6cqw; top: 10.5cqh; max-width: 88cqw;
+    display: flex; align-items: center; gap: 3cqw; white-space: nowrap;
+    font-family: 'Noto Sans JP', sans-serif; font-size: 4.7cqw; font-weight: 900;
+    letter-spacing: .1em; color: var(--gold);
+    text-shadow: 0 2px 12px rgba(0,0,0,.92), 0 0 22px rgba(0,82,165,.55);
+  }
+  .pl-stage-tag.compact { font-size: 4.1cqw; }
+  .pl-stage-tag::after { content: ''; flex: 1 1 auto; min-width: 8cqw; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); }
+  .pl-info {
+    position: absolute; z-index: 10; left: 6cqw; right: 6cqw;
+    bottom: calc(var(--safe-bottom) + 14.5cqh); will-change: transform, opacity;
+  }
+  .pl-role-row { display: flex; align-items: center; gap: 3.5cqw; margin-bottom: 1.7cqh; }
+  .pl-pos-badge {
+    padding: .8cqh 4.5cqw; background: var(--crimson); color: #fff;
+    font-family: 'Bebas Neue', sans-serif; font-size: 5.4cqw; letter-spacing: .18em;
+    transform: skewX(-12deg); box-shadow: 0 8px 24px rgba(0,82,165,.55);
+  }
+  .pl-pos-badge span { display: inline-block; transform: skewX(12deg); }
+  .pl-unit-tag { font-size: 3.4cqw; font-weight: 700; letter-spacing: .26em; color: var(--gold); text-shadow: 0 2px 10px #000; }
+  .pl-num-name-row { display: flex; align-items: flex-end; gap: 4.5cqw; }
+  .pl-hero-num {
+    font-family: 'Bebas Neue', sans-serif; font-size: 24cqw; line-height: .82; min-width: 22cqw;
+    color: var(--gold); text-shadow: 0 12px 36px rgba(0,0,0,.9), 0 0 30px rgba(245,215,110,.36);
+    transform-origin: left bottom; will-change: transform;
+  }
+  .pl-names { flex: 1; min-width: 0; padding-bottom: 1cqh; }
+  .pl-en-first { font-size: 4.5cqw; font-weight: 700; letter-spacing: .24em; color: rgba(255,255,255,.86); text-shadow: 0 2px 12px #000; }
+  .pl-en-last {
+    font-family: 'Bebas Neue', sans-serif; font-size: 11.3cqw; line-height: .94; letter-spacing: .02em;
+    color: #fff; white-space: nowrap; text-shadow: 0 10px 32px rgba(0,0,0,.92);
+  }
+  .pl-en-last.compact { font-size: 10.2cqw; }
+  .pl-jp-bar {
+    margin-top: 2.2cqh; padding: 1.5cqh 4.5cqw;
+    background: linear-gradient(90deg, rgba(0,82,165,.92), rgba(3,8,20,.76) 78%, transparent);
+    border-top: 2px solid var(--gold);
+  }
+  .pl-jp-name { font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 7.2cqw; letter-spacing: .13em; white-space: nowrap; }
+  .pl-jp-name.long { font-size: 5.4cqw; letter-spacing: .06em; }
+
+  /* coach */
+  #sceneCoach { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .coach-frame {
+    position: relative; width: 72cqw; height: 40cqh; margin-bottom: 2.6cqh; padding: 3px;
+    background: linear-gradient(150deg, var(--cyan), rgba(56,224,255,.25) 45%, var(--crimson) 80%, var(--cyan));
+    clip-path: polygon(7% 0, 100% 0, 100% 93%, 93% 100%, 0 100%, 0 7%);
+    filter: drop-shadow(0 18px 34px rgba(0,0,0,.65)) drop-shadow(0 0 24px rgba(56,224,255,.38));
+    will-change: transform, opacity;
+  }
+  .coach-frame img {
+    display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 14%;
+    clip-path: polygon(7% 0, 100% 0, 100% 93%, 93% 100%, 0 100%, 0 7%);
+  }
+  .coach-kicker { font-size: 4cqw; margin-bottom: 1.8cqh; }
+  .coach-en { font-family: 'Bebas Neue', sans-serif; font-size: 15cqw; line-height: .95; letter-spacing: .05em; white-space: nowrap; text-shadow: 0 14px 40px rgba(0,0,0,.94); }
+  .coach-jp { margin-top: 2.2cqh; font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 9cqw; letter-spacing: .36em; text-indent: .36em; }
+  .coach-line { margin-top: 3.4cqh; padding: 1.3cqh 5cqw; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); font-family: 'Noto Sans JP', sans-serif; font-size: 4.2cqw; font-weight: 900; letter-spacing: .18em; text-indent: .18em; color: #E8FCFF; white-space: nowrap; }
+
+  /* substitutes 3x3 */
+  #sceneSubs { display: flex; flex-direction: column; padding: 8.5cqh 5cqw calc(var(--safe-bottom) + 13.5cqh); }
+  .subs-header { margin-bottom: 1.6cqh; padding-bottom: 1.2cqh; border-bottom: 2px solid rgba(245,215,110,.62); }
+  .subs-title { font-family: 'Bebas Neue', sans-serif; font-size: 10cqw; line-height: .95; letter-spacing: .08em; }
+  .subs-sub { margin-top: .5cqh; font-size: 3.2cqw; font-weight: 700; letter-spacing: .26em; color: var(--gold); }
+  .subs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 1.5cqh 2.5cqw; }
+  .sub-card {
+    min-width: 0; min-height: 0; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding: .8cqh 1.6cqw 1cqh; text-align: center;
+    background: linear-gradient(165deg, rgba(3,8,20,.92), rgba(0,38,77,.88));
+    border: 1px solid rgba(255,255,255,.18); border-top: 3px solid var(--gold);
+    box-shadow: 0 14px 30px rgba(0,0,0,.5); will-change: transform, opacity;
+  }
+  /* The photo flexes so the name and catchphrase below always fit inside the card. */
+  .sub-ava { flex: 1 1 auto; min-height: 0; width: 100%; object-fit: cover; object-position: center 14%; clip-path: polygon(8% 0, 100% 0, 100% 92%, 92% 100%, 0 100%, 0 8%); border-bottom: 2px solid rgba(56,224,255,.65); }
+  .sub-top { flex: none; display: flex; align-items: center; justify-content: center; gap: 2cqw; margin-top: .5cqh; }
+  .sub-num { font-family: 'Bebas Neue', sans-serif; font-size: 6.4cqw; line-height: 1; color: var(--gold); }
+  .sub-pos { padding: .25cqh 1.7cqw; background: var(--crimson); font-size: 2.8cqw; font-weight: 700; letter-spacing: .12em; }
+  .sub-en { flex: none; max-width: 100%; font-family: 'Bebas Neue', sans-serif; font-size: 2.2cqw; line-height: 1.08; letter-spacing: .01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sub-jp { flex: none; max-width: 100%; font-family: 'Noto Sans JP', sans-serif; font-weight: 700; font-size: 2.9cqw; line-height: 1.22; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(255,255,255,.88); }
+  .sub-catch { flex: none; max-width: 100%; margin-top: .3cqh; font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 1.9cqw; line-height: 1.25; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--gold); }
+
+  /* formation */
+  #sceneFormation { display: flex; flex-direction: column; gap: 1.6cqh; padding: 8.5cqh 3cqw calc(var(--safe-bottom) + 13.5cqh); }
+  .form-head { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
+  .form-title { font-family: 'Bebas Neue', sans-serif; font-size: 9.5cqw; line-height: 1; letter-spacing: .07em; }
+  .form-sys { padding: .5cqh 3.5cqw; background: var(--crimson); border: 1px solid var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 6cqw; letter-spacing: .12em; }
+  .form-pitch-area { flex: 1; min-height: 0; perspective: 1100px; display: flex; align-items: center; justify-content: center; }
+  .pitch-board {
+    position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 10px;
+    border: 2px solid rgba(245,215,110,.68);
+    background: repeating-linear-gradient(0deg, rgba(13,74,45,.94) 0, rgba(13,74,45,.94) 5.1cqh, rgba(9,58,35,.94) 5.1cqh, rgba(9,58,35,.94) 10.2cqh);
+    box-shadow: 0 28px 64px rgba(0,0,0,.78), inset 0 0 70px rgba(0,0,0,.5);
+    will-change: transform;
+  }
+  .pitch-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .pitch-node {
+    position: absolute; width: 26cqw; display: flex; flex-direction: column; align-items: center;
+    transform: translate(-50%, -50%); will-change: transform, opacity;
+  }
+  .pn-ava-ring {
+    width: 13.5cqw; height: 13.5cqw; padding: .7cqw; border-radius: 50%; overflow: hidden;
+    background: linear-gradient(135deg, var(--cyan), var(--crimson));
+    box-shadow: 0 8px 20px rgba(0,0,0,.72);
+  }
+  .pn-ava { width: 100%; height: 100%; display: block; border-radius: 50%; object-fit: cover; object-position: center 6%; background: var(--navy); transform: scale(2.05); transform-origin: center 16%; }
+  .pn-tag {
+    margin-top: .5cqh; padding: .4cqh 1.4cqw; display: flex; align-items: center; gap: 1.3cqw; white-space: nowrap;
+    background: rgba(3,8,20,.94); border-bottom: 3px solid var(--crimson); border-top: 1px solid rgba(245,215,110,.5);
+    box-shadow: 0 6px 16px rgba(0,0,0,.7);
+  }
+  .pn-num { font-family: 'Bebas Neue', sans-serif; font-size: 4.2cqw; line-height: 1; color: var(--gold); }
+  .pn-name { font-family: 'Bebas Neue', sans-serif; font-size: 3.55cqw; line-height: 1; letter-spacing: .03em; }
+
+  /* finale */
+  #sceneFinale { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .fin-emblem-wrap { position: relative; width: 40cqw; height: 40cqw; margin-bottom: 3.6cqh; }
+  /* Only the rings rotate; the club emblem itself stays upright. */
+  .fin-rings { position: absolute; inset: 0; }
+  .fin-rings::before, .fin-rings::after { content: ''; position: absolute; border-radius: 50%; }
+  .fin-rings::before { inset: 0; border: 2px dashed rgba(245,215,110,.82); box-shadow: 0 0 42px rgba(0,82,165,.62); }
+  .fin-rings::after { inset: 3.5cqw; border: 1px solid rgba(255,255,255,.55); border-top-color: var(--crimson); border-bottom-color: var(--gold); }
+  .fin-emblem {
+    position: absolute; left: 50%; top: 50%; width: 29cqw; height: auto;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 10px 26px rgba(0,0,0,.72)) drop-shadow(0 0 20px rgba(0,82,165,.5));
+  }
+  .fin-kicker { font-size: 3.6cqw; margin-bottom: 2.2cqh; }
+  .fin-main {
+    font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 9.3cqw; white-space: nowrap; line-height: 1.38; letter-spacing: .07em;
+    text-shadow: 0 0 52px rgba(0,82,165,.82), 0 14px 42px rgba(0,0,0,.94);
+  }
+  .fin-banner {
+    margin-top: 3.8cqh; width: 90cqw; padding: 1.8cqh 4cqw;
+    background: linear-gradient(90deg, rgba(0,82,165,.94), rgba(3,8,20,.92));
+    border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    font-weight: 700; letter-spacing: .08em; line-height: 1.65; font-size: 3.25cqw; white-space: nowrap;
+  }
+  .fin-banner .kick { font-family: 'Bebas Neue', sans-serif; font-size: 5.2cqw; color: var(--gold); letter-spacing: .08em; }
+
+  /* transitions */
+  #wipeOverlay {
+    position: absolute; inset: -12cqh -30cqw; z-index: 50; pointer-events: none; opacity: 0;
+    background: linear-gradient(108deg, transparent 0%, rgba(3,8,20,.96) 34%, var(--crimson) 46%, #E8FCFF 50%, var(--crimson) 54%, rgba(3,8,20,.96) 66%, transparent 100%);
+    transform: translateX(-130%); will-change: transform, opacity;
+  }
+  #flashOverlay {
+    position: absolute; inset: 0; z-index: 51; pointer-events: none; opacity: 0;
+    background:
+      radial-gradient(circle at 47% 50%, rgba(56,224,255,.5), transparent 58%),
+      radial-gradient(circle at 53% 50%, rgba(0,82,165,.55), transparent 58%),
+      radial-gradient(circle at center, rgba(232,252,255,.72), transparent 66%);
+    will-change: transform, opacity;
+  }
+
+  /* start gate */
+  #startGate {
+    position: absolute; inset: 0; z-index: 60; cursor: pointer; isolation: isolate;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding: max(env(safe-area-inset-top, 0px), 20px) 20px calc(var(--safe-bottom) + 54px);
+    transition: opacity .55s ease;
+  }
+  #startGate.hidden { opacity: 0; pointer-events: none; }
+  #gateBg { position: absolute; inset: 0; z-index: -1; }
+  #gateBg img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  #gateBg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at center, rgba(0,82,165,.2), rgba(3,8,20,.84) 78%); }
+  .gate-emblem { width: clamp(84px, 24vw, 132px); height: auto; margin-bottom: 18px; filter: drop-shadow(0 12px 30px rgba(0,0,0,.75)) drop-shadow(0 0 24px rgba(56,224,255,.45)); }
+  .gate-kicker { font-size: clamp(13px, 3.6vw, 18px); font-weight: 700; letter-spacing: .3em; color: var(--gold); text-shadow: 0 2px 14px #000; }
+  .gate-title {
+    margin-top: 14px; font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, min(13vw, 15vh), 96px);
+    line-height: .94; letter-spacing: .05em; text-shadow: 0 14px 44px rgba(0,0,0,.94);
+  }
+  .gate-sub { margin-top: 16px; font-size: clamp(16px, 4.6vw, 24px); font-weight: 700; letter-spacing: .16em; text-shadow: 0 2px 14px #000; }
+  .gate-btn {
+    margin-top: clamp(26px, 6vh, 44px); min-height: 68px; padding: 17px clamp(24px, 7vw, 42px);
+    border: 2px solid var(--gold); color: #fff; cursor: pointer;
+    background: linear-gradient(135deg, var(--crimson), #003A75);
+    font-family: 'Oswald', 'Noto Sans JP', sans-serif; font-size: clamp(17px, 5vw, 27px);
+    font-weight: 700; letter-spacing: .14em; box-shadow: 0 18px 48px rgba(0,82,165,.55);
+  }
+
+  /* seek slider */
+  #seekBar {
+    position: absolute; z-index: 70; left: 50%; transform: translateX(-50%);
+    width: min(100dvw, 56.25dvh); height: 38px; bottom: var(--safe-bottom);
+    cursor: pointer; touch-action: none;
+  }
+  #seekTrack { position: absolute; left: 14px; right: 14px; bottom: 12px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); }
+  #seekFill { position: relative; width: 0%; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--crimson), var(--gold)); }
+  #seekKnob {
+    position: absolute; right: -7px; top: 50%; width: 14px; height: 14px; border-radius: 50%;
+    transform: translateY(-50%); background: #E8FCFF; border: 2px solid var(--crimson);
+  }
+  #seekBar.scrubbing #seekTrack { height: 6px; }
+  #seekBar.scrubbing #seekKnob { width: 20px; height: 20px; right: -10px; }
+  #seekBar:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+
+  /* buffering notice: only while the audio stream is actually stalled */
+  #buffering {
+    position: absolute; z-index: 65; left: 50%; transform: translateX(-50%);
+    bottom: calc(var(--safe-bottom) + 13.5cqh); display: none; align-items: center; gap: 2.5cqw;
+    padding: 1.2cqh 4.5cqw; border: 1px solid rgba(245,215,110,.7); border-radius: 999px;
+    background: rgba(3,8,20,.88); pointer-events: none; white-space: nowrap;
+    font-family: 'Noto Sans JP', sans-serif; font-size: 3.4cqw; font-weight: 700; letter-spacing: .14em;
+  }
+  #buffering.show { display: flex; }
+  #buffering .spin {
+    width: 4cqw; height: 4cqw; flex: none; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.3); border-top-color: var(--gold);
+    animation: bufSpin .8s linear infinite;
+  }
+  @keyframes bufSpin { to { transform: rotate(360deg); } }
+
+  /* lite paint path for phones */
+  html.lite #bgWrap, html.lite .scene, html.lite .pl-frame,
+  html.lite .sub-card, html.lite .pitch-node, html.lite .pitch-board { will-change: auto; }
+  /* A drop-shadow filter on a moving portrait repaints every frame on
+     phones and starves everything else; the halo behind it carries the glow. */
+  html.lite .pl-frame, html.lite .coach-photo { filter: none; }
+  html.lite .spark { box-shadow: none; }
+  html.lite .sub-ava { filter: none; }
+  html.lite .sub-card, html.lite .pitch-board, html.lite .pl-pos-badge, html.lite .gate-btn { box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) {
+    #ledTrack, .spark { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="bgWrap"><div id="bgA" class="bg-plate"></div><div id="bgB" class="bg-plate"></div></div>
+    <div id="bgShade"></div>
+    <div id="atmosphere"></div>
+    <div id="beatGlow"></div>
+
+    <section id="sceneOpening" class="scene">
+      <div class="kicker" id="openingKicker">KAIRAKUEN</div>
+      <div id="openingPhrase">蒼き誇りが芽吹く<br>水戸の地より</div>
+      <div class="opening-rule"></div>
+      <div id="openingSub">MITO HOLLYHOCK</div>
+    </section>
+
+    <section id="sceneMatch" class="scene">
+      <div class="kicker" id="matchLeague">明治安田J1リーグ 第20節<br>MEIJI YASUDA J1 LEAGUE</div>
+      <img class="match-emblem" src="assets/emblem.png" alt="水戸ホーリーホック エンブレム" decoding="async" />
+      <div class="match-team" id="matchHome">MITO<br>HOLLYHOCK</div>
+      <div class="match-vs" id="matchVs">VS</div>
+      <div class="match-team away" id="matchAway">FC TOKYO</div>
+      <div id="matchMeta">2026.12.19 SAT<br><span class="kick">14:00 KICK OFF</span><br>水戸信用金庫スタジアム（那珂市）</div>
+    </section>
+
+    <section id="sceneTitle" class="scene">
+      <div class="kicker" id="titleKicker">MITO HOLLYHOCK</div>
+      <div id="titleMain">STARTING<br>XI</div>
+      <div id="countdown"></div>
+      <div id="titleUnits"><span>GK 1</span><span>DF 4</span><span>MF 4</span><span>FW 2</span></div>
+    </section>
+
+    <section id="sceneBumper" class="scene">
+      <div class="kicker" id="bumperKicker">STARTING XI</div>
+      <div id="bumperPos">GK</div>
+      <div id="bumperLabel">ゴールキーパー</div>
+      <div id="bumperNums"></div>
+    </section>
+
+    <section id="scenePlayer" class="scene">
+      <div id="plBgNum" class="pl-bg-num">27</div>
+      <div class="pl-frame" id="plFrame"><img id="plCutout" alt="" decoding="async" /></div>
+      <div id="sparkLayer"></div>
+      <div class="pl-stage-tag" id="plStageTag">最後の砦に立つポーランドの壁</div>
+      <div id="plInfo" class="pl-info">
+        <div class="pl-role-row">
+          <div class="pl-pos-badge"><span id="plPos">GK</span></div>
+          <div class="pl-unit-tag" id="plUnit">GOALKEEPER</div>
+        </div>
+        <div class="pl-num-name-row">
+          <div class="pl-hero-num" id="plNum">27</div>
+          <div class="pl-names">
+            <div class="pl-en-first" id="plEnFirst">JAKUB</div>
+            <div class="pl-en-last" id="plEnLast">SLOWIK</div>
+          </div>
+        </div>
+        <div class="pl-jp-bar"><div class="pl-jp-name" id="plJpName">ヤクブ・スウォビィク</div></div>
+      </div>
+    </section>
+
+    <section id="sceneCoach" class="scene">
+      <div class="coach-frame" id="coachFrame">
+        <img id="coachPhoto" src="assets/players/coach.webp"
+             srcset="assets/sm/pl-coach.webp 480w, assets/players/coach.webp 800w"
+             sizes="(max-width: 900px) 72vw, 41vh" alt="森 直樹" decoding="async" />
+      </div>
+      <div class="kicker coach-kicker">HEAD COACH</div>
+      <div class="coach-en">NAOKI MORI</div>
+      <div class="coach-jp">森直樹</div>
+      <div class="coach-line">J1昇格を成し遂げた指揮官</div>
+    </section>
+
+    <section id="sceneSubs" class="scene">
+      <div class="subs-header">
+        <div class="subs-title">SUBSTITUTES</div>
+        <div class="subs-sub">MATCHDAY SQUAD — 9 PLAYERS</div>
+      </div>
+      <div id="subsGrid" class="subs-grid"></div>
+    </section>
+
+    <section id="sceneFormation" class="scene">
+      <div class="form-head">
+        <div class="form-title">FORMATION</div>
+        <div class="form-sys">4-4-2</div>
+      </div>
+      <div class="form-pitch-area">
+        <div class="pitch-board" id="pitchBoard">
+          <svg class="pitch-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="4" y="3" width="92" height="94" fill="none" stroke="rgba(255,255,255,.3)" stroke-width=".45"/>
+            <line x1="4" y1="50" x2="96" y2="50" stroke="rgba(255,255,255,.26)" stroke-width=".4"/>
+            <circle cx="50" cy="50" r="10" fill="none" stroke="rgba(255,255,255,.26)" stroke-width=".4"/>
+            <rect x="22" y="3" width="56" height="13" fill="none" stroke="rgba(255,255,255,.26)" stroke-width=".4"/>
+            <rect x="22" y="84" width="56" height="13" fill="none" stroke="rgba(255,255,255,.26)" stroke-width=".4"/>
+            <rect x="36" y="3" width="28" height="5.5" fill="none" stroke="rgba(255,255,255,.26)" stroke-width=".4"/>
+            <rect x="36" y="91.5" width="28" height="5.5" fill="none" stroke="rgba(255,255,255,.26)" stroke-width=".4"/>
+            <g id="tacticalLinks" stroke="rgba(56,224,255,.75)" stroke-width=".42" fill="none" stroke-dasharray="2 1.6"></g>
+          </svg>
+          <div id="pitchNodes"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sceneFinale" class="scene">
+      <div class="fin-emblem-wrap" id="finEmblemWrap">
+        <div class="fin-rings" id="finRings"></div>
+        <img class="fin-emblem" src="assets/emblem.png" alt="水戸ホーリーホック エンブレム" decoding="async" />
+      </div>
+      <div class="kicker fin-kicker">MITO HOLLYHOCK</div>
+      <div class="fin-main">蒼龍の誇りを胸に、<br>勝利へ</div>
+      <div class="fin-banner">2026.12.19 SAT — <span class="kick">14:00 KICK OFF</span><br>水戸信用金庫スタジアム（那珂市）</div>
+    </section>
+
+    <div id="hudTop" class="hud">
+      <span class="venue" id="hudVenue">MITO SHINKIN STADIUM</span>
+      <span class="venue-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="hudVenueLocation">那珂市</span></span>
+      <span>J1 LEAGUE · MD20</span>
+    </div>
+    <div id="hudBottom" class="hud">
+      <span>MITO vs FC TOKYO</span><span class="kick">14:00 KICK OFF</span>
+    </div>
+    <div id="ledRibbon" aria-hidden="true"><div id="ledTrack"></div></div>
+    <div id="wipeOverlay"></div>
+    <div id="flashOverlay"></div>
+    <div id="buffering" role="status"><span class="spin"></span>読み込み中</div>
+  </div>
+
+  <div id="startGate">
+    <div id="gateBg" aria-hidden="true">
+      <img src="assets/sm/bg-stadium.webp" srcset="assets/sm/bg-stadium.webp 360w, assets/bg/stadium.webp 564w" sizes="100vw" alt="" />
+    </div>
+    <img class="gate-emblem" src="assets/emblem.png" alt="水戸ホーリーホック エンブレム" />
+    <div class="gate-kicker">明治安田J1リーグ 第20節</div>
+    <div class="gate-title">MITO HOLLYHOCK<br>STARTING XI MOVIE</div>
+    <div class="gate-sub">VS FC TOKYO（FC東京）<br>2026.12.19 SAT · 14:00 KICK OFF<br>水戸信用金庫スタジアム（那珂市）</div>
+    <button id="btnStartMovie" class="gate-btn" type="button">▶ PLAY 03:00 MOVIE</button>
+  </div>
+
+  <div id="seekBar" role="slider" tabindex="0" aria-label="再生位置" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0">
+    <div id="seekTrack"><div id="seekFill"><div id="seekKnob"></div></div></div>
+  </div>
+</div>
+<!-- BGM: "Soryu Rising" — Flow Music instrumental made for the Mito movie
+     (not the Kashima track), exactly 180.0s. No loop. -->
+<audio id="bgmAudio" preload="auto" playsinline webkit-playsinline src="assets/bgm-soryu-rising.m4a"></audio>
+
+<script>
+(() => {
+  'use strict';
+  let LITE = !!window.__LITE;
+  const TOTAL = 180;
+  const BPM = 128;
+  /* 試合ごとにここを替える。venueLocation はスタジアムの所在地
+     （ホームの水戸信用金庫スタジアムなら那珂市、アウェイならその会場の市区町村）。 */
+  const MATCH = { venue: 'MITO SHINKIN STADIUM', venueLocation: '那珂市' };
+  const bgSrc = key => LITE ? `assets/sm/bg-${key}.webp` : `assets/bg/${key}.webp`;
+  const cutSrc = p => LITE ? `assets/sm/pl-${p.num}.webp` : `assets/players/${p.num}.webp`;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutCubic = x => 1 - Math.pow(1 - clamp(x, 0, 1), 3);
+  const easeOutExpo = x => { const c = clamp(x, 0, 1); return c === 1 ? 1 : 1 - Math.pow(2, -10 * c); };
+  const easeInOut = x => { const c = clamp(x, 0, 1); return c < .5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2; };
+
+  /* Official XI for J1 Matchday 20 vs FC Tokyo (2026.12.19, Mito Shinkin
+     Stadium, Naka). Announcement order is right-to-left within each line:
+     GK Slowik; DF Okamoto / Fofana / Kimoto / Osaki;
+     MF Tada / Funabashi / Semba / Nishihara; FW Taniguchi / Watanabe.
+     x/y are the 4-4-2 kick-off coordinates (attacking toward the top), so
+     on the formation board the right-hand players sit on the right.
+     Every starter has a different background plate and his own catchphrase;
+     background names are never shown. */
+  const STARTERS = [
+    { num: 27, pos: 'GK', unit: 'GOALKEEPER', first: 'JAKUB',   last: 'SLOWIK',    jp: 'ヤクブ・スウォビィク', catch: '最後の砦に立つポーランドの壁', bg: 'lightning', x: 50, y: 88 },
+    { num: 6,  pos: 'DF', unit: 'DEFENDER',   first: 'KAZUMA',  last: 'OKAMOTO',   jp: '岡本 一真',       catch: '右サイドを駆け上がる推進力',   bg: 'tunnel',    x: 86, y: 66 },
+    { num: 2,  pos: 'DF', unit: 'DEFENDER',   first: 'MALICK',  last: 'FOFANA',    jp: 'フォファナ・マリック', catch: '対人の強さで中央を締める',     bg: 'obsidian',  x: 62, y: 68 },
+    { num: 15, pos: 'DF', unit: 'DEFENDER',   first: 'YASUKI',  last: 'KIMOTO',    jp: '木本 恭生',       catch: '経験で最終ラインを統率する',   bg: 'locker',    x: 38, y: 68 },
+    { num: 3,  pos: 'DF', unit: 'DEFENDER',   first: 'KOSHI',   last: 'OSAKI',     jp: '大崎 航詩',       catch: '左足から繰り出す正確な配球',   bg: 'rainpitch', x: 14, y: 66 },
+    { num: 29, pos: 'MF', unit: 'MIDFIELDER', first: 'KEISUKE', last: 'TADA',      jp: '多田 圭佑',       catch: '右サイドで仕掛けるドリブラー', bg: 'flags',     x: 86, y: 38 },
+    { num: 20, pos: 'MF', unit: 'MIDFIELDER', first: 'YU',      last: 'FUNABASHI', jp: '舩橋 佑',         catch: '中盤でボールを刈り取る',       bg: 'dragon',    x: 62, y: 42 },
+    { num: 19, pos: 'MF', unit: 'MIDFIELDER', first: 'TAISHI',  last: 'SEMBA',     jp: '仙波 大志',       catch: '狭い局面を打開する技術',       bg: 'castle',    x: 38, y: 42 },
+    { num: 44, pos: 'MF', unit: 'MIDFIELDER', first: 'MOTOKI',  last: 'NISHIHARA', jp: '西原 源樹',       catch: '左サイドを切り裂くスピード',   bg: 'kairakuen', x: 14, y: 38 },
+    { num: 22, pos: 'FW', unit: 'FORWARD',    first: 'KAITO',   last: 'TANIGUCHI', jp: '谷口 海斗',       catch: '裏への抜け出しで好機を作る',   bg: 'stadium',   x: 68, y: 14 },
+    { num: 10, pos: 'FW', unit: 'FORWARD',    first: 'ARATA',   last: 'WATANABE',  jp: '渡邉 新太',       catch: 'ゴール前で仕事をする背番号10', bg: 'torii',     x: 32, y: 14 }
+  ];
+  const SUBS = [
+    { num: 34, pos: 'GK', en: 'KONOSUKE NISHIKAWA', jp: '西川 幸之介', catch: 'ゴールを守る控えの砦' },
+    { num: 16, pos: 'DF', en: 'YURI TAMURA',        jp: '田村 遊吏',   catch: '最終ラインの若き力' },
+    { num: 50, pos: 'DF', en: 'REI IEIZUMI',        jp: '家泉 怜依',   catch: '空中戦で競り勝つ' },
+    { num: 8,  pos: 'MF', en: 'CHIHIRO KATO',       jp: '加藤 千尋',   catch: '中盤にリズムを作る' },
+    { num: 11, pos: 'MF', en: 'YOSHIKI TORIKAI',    jp: '鳥海 芳樹',   catch: '左足のキックが武器' },
+    { num: 23, pos: 'MF', en: 'SEIGO SUETANI',      jp: '末谷 誓梧',   catch: 'サイドを上下動する運動量' },
+    { num: 30, pos: 'MF', en: 'JIN OKUMURA',        jp: '奥村 仁',     catch: '前線へ飛び込む推進力' },
+    { num: 9,  pos: 'FW', en: 'RYO NEMOTO',         jp: '根本 凌',     catch: 'ゴール前で競り勝つ強さ' },
+    { num: 33, pos: 'FW', en: 'PATRYCK',            jp: 'パトリッキ',  catch: '一瞬で裏を取るスピード' }
+  ];
+  const GROUPS = [
+    { pos: 'GK', label: 'ゴールキーパー',   en: 'GOALKEEPER',  idx: [0] },
+    { pos: 'DF', label: 'ディフェンダー',   en: 'DEFENDERS',   idx: [1, 2, 3, 4] },
+    { pos: 'MF', label: 'ミッドフィールダー', en: 'MIDFIELDERS', idx: [5, 6, 7, 8] },
+    { pos: 'FW', label: 'フォワード',       en: 'FORWARDS',    idx: [9, 10] }
+  ];
+
+  /* Master timeline: bumpers 1.875s + starters 7.5s each fill 0:22–1:52. */
+  const SEGMENTS = [
+    { id: 'kairakuen', type: 'opening', start: 0,  end: 6,  bg: 'kairakuen',
+      kicker: 'KAIRAKUEN', phrase: '蒼き誇りが芽吹く<br>水戸の地より', sub: 'MITO HOLLYHOCK' },
+    { id: 'torii', type: 'opening', start: 6,  end: 11, bg: 'torii',
+      kicker: 'OARAI ISOSAKI SHRINE', phrase: '蒼龍のごとく、<br>J1の荒波を突き進め', sub: 'MITO HOLLYHOCK' },
+    { id: 'match', type: 'match', start: 11, end: 17, bg: 'stadium' },
+    { id: 'title', type: 'title', start: 17, end: 22, bg: 'dragon' }
+  ];
+  let cursor = 22;
+  GROUPS.forEach(group => {
+    SEGMENTS.push({ id: 'bumper-' + group.pos, type: 'bumper', start: cursor, end: cursor + 1.875,
+      bg: STARTERS[group.idx[0]].bg, group });
+    cursor += 1.875;
+    group.idx.forEach(idx => {
+      SEGMENTS.push({ id: 'player-' + STARTERS[idx].num, type: 'player',
+        start: cursor, end: cursor + 7.5, bg: STARTERS[idx].bg, idx });
+      cursor += 7.5;
+    });
+  });
+  SEGMENTS.push(
+    { id: 'coach',     type: 'coach',     start: 112, end: 122, bg: 'castle' },
+    { id: 'subs',      type: 'subs',      start: 122, end: 139, bg: 'stadium' },
+    { id: 'formation', type: 'formation', start: 139, end: 161, bg: 'monolith' },
+    { id: 'finale',    type: 'finale',    start: 161, end: 180, bg: 'flags' }
+  );
+
+  const $ = id => document.getElementById(id);
+  const viewport = $('viewport'), stage = $('stage');
+  const bgWrap = $('bgWrap'), beatGlow = $('beatGlow');
+  const bgLayers = [$('bgA'), $('bgB')];
+  const wipeOverlay = $('wipeOverlay'), flashOverlay = $('flashOverlay');
+  const startGate = $('startGate'), btnStart = $('btnStartMovie'), bgm = $('bgmAudio');
+  const seekBar = $('seekBar'), seekTrack = $('seekTrack'), seekFill = $('seekFill');
+  const scenes = {
+    opening: $('sceneOpening'), match: $('sceneMatch'), title: $('sceneTitle'),
+    bumper: $('sceneBumper'), player: $('scenePlayer'), coach: $('sceneCoach'),
+    subs: $('sceneSubs'), formation: $('sceneFormation'), finale: $('sceneFinale')
+  };
+  const openingKicker = $('openingKicker'), openingPhrase = $('openingPhrase'), openingSub = $('openingSub');
+  const matchLeague = $('matchLeague'), matchHome = $('matchHome'), matchVs = $('matchVs'),
+        matchAway = $('matchAway'), matchMeta = $('matchMeta');
+  const titleMain = $('titleMain'), countdown = $('countdown'), titleUnits = $('titleUnits');
+  const bumperPos = $('bumperPos'), bumperLabel = $('bumperLabel'), bumperNums = $('bumperNums'), bumperKicker = $('bumperKicker');
+  const plBgNum = $('plBgNum'), plFrame = $('plFrame'),
+        plCutout = $('plCutout'), plStageTag = $('plStageTag'), plInfo = $('plInfo'),
+        plPos = $('plPos'), plUnit = $('plUnit'), plNum = $('plNum'),
+        plEnFirst = $('plEnFirst'), plEnLast = $('plEnLast'), plJpName = $('plJpName');
+  const coachFrame = $('coachFrame'), finRings = $('finRings'), finEmblemWrap = $('finEmblemWrap'), pitchBoard = $('pitchBoard');
+  const tacticalLinks = $('tacticalLinks');
+
+  /* Top HUD: venue on the left, stadium location in the centre. */
+  $('hudVenue').textContent = MATCH.venue;
+  $('hudVenueLocation').textContent = MATCH.venueLocation;
+
+  /* LED ribbon text (duplicated once for a seamless loop). */
+  const ledText = 'MITO HOLLYHOCK vs FC TOKYO ◆ MEIJI YASUDA J1 LEAGUE MATCHDAY 20 ◆ STARTING XI ◆ 2026.12.19 SAT 14:00 KICK OFF ◆ MITO SHINKIN STADIUM ◆ ';
+  $('ledTrack').innerHTML = `<span>${ledText}</span><span>${ledText}</span>`;
+
+  /* Sparks stay in the side columns so they never cross the player's face. */
+  const sparkLayer = $('sparkLayer');
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('span');
+    s.className = 'spark';
+    const leftSide = i % 2 === 0;
+    s.style.left = (leftSide ? 2 + (i * 1.7) % 11 : 88 + (i * 1.3) % 9) + 'cqw';
+    s.style.top = (12 + (i * 5.3) % 58) + 'cqh';
+    s.style.animationDelay = (i * 0.17) + 's';
+    sparkLayer.appendChild(s);
+  }
+
+  /* Substitutes 3x3 cards; images load when the scene approaches. */
+  const subsGrid = $('subsGrid');
+  const subCards = SUBS.map(p => {
+    const card = document.createElement('div');
+    card.className = 'sub-card';
+    card.innerHTML = `
+      <img class="sub-ava" data-src="${cutSrc(p)}" alt="${p.jp}" decoding="async" />
+      <div class="sub-top"><span class="sub-num">${p.num}</span><span class="sub-pos">${p.pos}</span></div>
+      <div class="sub-en">${p.en}</div><div class="sub-jp">${p.jp}</div><div class="sub-catch">${p.catch}</div>`;
+    subsGrid.appendChild(card);
+    return card;
+  });
+
+  /* Formation nodes and dashed tactical links. */
+  const pitchNodes = $('pitchNodes');
+  const pitchNodeEls = STARTERS.map(p => {
+    const node = document.createElement('div');
+    node.className = 'pitch-node';
+    node.style.left = p.x + '%'; node.style.top = p.y + '%';
+    node.innerHTML = `
+      <div class="pn-ava-ring"><img class="pn-ava" data-src="${cutSrc(p)}" alt="${p.jp}" decoding="async" /></div>
+      <div class="pn-tag"><span class="pn-num">${p.num}</span><span class="pn-name">${p.last}</span></div>`;
+    pitchNodes.appendChild(node);
+    return node;
+  });
+  /* Adjacent players in the predicted 4-4-2 (indices into STARTERS,
+     which is in right-to-left announcement order). */
+  const LINK_PAIRS = [[0,3],[0,2],[4,3],[3,2],[2,1],[4,8],[3,7],[2,6],[1,5],[8,7],[7,6],[6,5],[8,10],[7,10],[6,9],[5,9],[10,9],[7,9],[6,10]];
+  LINK_PAIRS.forEach(([a, b]) => {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', STARTERS[a].x); line.setAttribute('y1', STARTERS[a].y);
+    line.setAttribute('x2', STARTERS[b].x); line.setAttribute('y2', STARTERS[b].y);
+    tacticalLinks.appendChild(line);
+  });
+
+  let subsLoaded = false, formationLoaded = false;
+  function loadDeferred(kind) {
+    if (kind === 'subs' && !subsLoaded) {
+      subsLoaded = true;
+      subCards.forEach(card => { const img = card.querySelector('img'); img.src = img.dataset.src; });
+    }
+    if (kind === 'formation' && !formationLoaded) {
+      formationLoaded = true;
+      pitchNodeEls.forEach(node => { const img = node.querySelector('img'); img.src = img.dataset.src; });
+    }
+  }
+
+  /* ---------- playback state ---------- */
+  let isPlaying = false, scrubbing = false;
+  let currentTime = 0, lastFrameMs = performance.now(), lastRenderMs = 0;
+  let activeSegId = null, lastSegType = null, lastBgKey = null, activePlayerIdx = -1;
+  let bgFront = 0, wipeTimer = 0, flashStrength = 0;
+  document.body.classList.add('paused');
+
+  function setStageBg(key) {
+    const back = bgLayers[1 - bgFront];
+    back.innerHTML = `<img src="${bgSrc(key)}" alt="" decoding="async" />`;
+    back.style.opacity = '1';
+    bgLayers[bgFront].style.opacity = '0';
+    bgFront = 1 - bgFront;
+  }
+  function preloadBg(key) { const im = new Image(); im.decoding = 'async'; im.src = bgSrc(key); }
+  function preloadCut(p) { const im = new Image(); im.decoding = 'async'; im.src = cutSrc(p); }
+  preloadBg('kairakuen'); preloadCut(STARTERS[0]);
+
+  /* Warm every remaining image while the start gate is up, staggered so it
+     never competes with the audio stream: the BGM gets a head start first
+     (canplay, or 3s at the latest), then one image every 120ms. Nothing
+     downloads or decodes mid-movie, so playback bandwidth is the BGM's. */
+  let idlePreloadStarted = false;
+  function idlePreload() {
+    if (idlePreloadStarted) return;
+    idlePreloadStarted = true;
+    const jobs = [];
+    [...new Set(SEGMENTS.map(s => s.bg))].forEach(k => jobs.push(() => preloadBg(k)));
+    STARTERS.forEach(p => jobs.push(() => preloadCut(p)));
+    jobs.push(() => loadDeferred('subs'), () => loadDeferred('formation'));
+    jobs.forEach((job, i) => setTimeout(job, i * 120));
+  }
+  if (bgm.readyState >= 3) idlePreload();
+  else {
+    bgm.addEventListener('canplay', idlePreload, { once: true });
+    setTimeout(idlePreload, 3000);
+  }
+
+  /* The BGM is the master clock and the picture follows it. The previous
+     design ran the picture on its own rAF clock and hard-seeked the audio
+     back into line whenever a phone's rendering jank let the two drift
+     apart — every correction was an audible skip. Now the audio is never
+     seeked during normal playback; it is only seeked on an explicit user
+     action (scrub release, keyboard seek, replay), and only when the
+     target really differs, so even the first PLAY does not seek. */
+  let audioFailed = false;
+  let audioAnchor = { t: 0, ms: 0 };
+  function seekBgmTo(t) {
+    try {
+      if (Math.abs(bgm.currentTime - t) > .25) bgm.currentTime = clamp(t, 0, TOTAL - .05);
+    } catch (_) {}
+    audioAnchor = { t, ms: performance.now() };
+  }
+  /* Picture time from the audio clock, lightly interpolated so motion stays
+     smooth even where currentTime updates coarsely; the estimate is capped
+     just past the real audio position, so a buffering stall freezes the
+     picture with the sound instead of running ahead of it. */
+  function audioClockTime(nowMs) {
+    const at = bgm.currentTime;
+    if (at !== audioAnchor.t) audioAnchor = { t: at, ms: nowMs };
+    const est = audioAnchor.t + (nowMs - audioAnchor.ms) / 1000;
+    return clamp(Math.min(est, at + .12), 0, TOTAL);
+  }
+
+  function bindPlayer(idx) {
+    if (activePlayerIdx === idx) return;
+    activePlayerIdx = idx;
+    const p = STARTERS[idx];
+    plCutout.src = cutSrc(p);
+    plCutout.alt = p.jp;
+    plStageTag.textContent = p.catch;
+    plStageTag.classList.toggle('compact', p.catch.length >= 12);
+    plBgNum.textContent = p.num;
+    plPos.textContent = p.pos;
+    plUnit.textContent = p.unit;
+    plEnFirst.textContent = p.first;
+    plEnLast.textContent = p.last;
+    plEnLast.classList.toggle('compact', p.last.length >= 9);
+    plJpName.textContent = p.jp;
+    plJpName.classList.toggle('long', p.jp.length >= 9);
+    if (STARTERS[idx + 1]) preloadCut(STARTERS[idx + 1]);
+  }
+
+  function renderAt(t, dt) {
+    let seg = SEGMENTS[SEGMENTS.length - 1];
+    for (const s of SEGMENTS) if (t >= s.start && t < s.end) { seg = s; break; }
+    const segDur = seg.end - seg.start;
+    const localT = clamp(t - seg.start, 0, segDur);
+    const prog = clamp(localT / segDur, 0, 1);
+
+    if (activeSegId !== seg.id) {
+      const first = activeSegId === null;
+      activeSegId = seg.id;
+      if (!first) {
+        wipeTimer = 1;
+        const heavy = ['match', 'title', 'coach', 'subs', 'formation', 'finale'].includes(seg.type) ||
+          (seg.type === 'player' && seg.idx === 10);
+        flashStrength = heavy ? .95 : .55;
+      }
+      if (seg.type === 'opening') {
+        openingKicker.textContent = seg.kicker;
+        openingPhrase.innerHTML = seg.phrase;
+        openingSub.textContent = seg.sub;
+      }
+      if (seg.type === 'bumper') {
+        bumperKicker.textContent = 'STARTING XI — ' + seg.group.en;
+        bumperPos.textContent = seg.group.pos;
+        bumperLabel.textContent = seg.group.label;
+        bumperNums.innerHTML = seg.group.idx.map(i => `<span>#${STARTERS[i].num}</span>`).join('');
+      }
+      const next = SEGMENTS[SEGMENTS.indexOf(seg) + 1];
+      if (next && next.bg !== seg.bg) preloadBg(next.bg);
+    }
+    if (t > 108) loadDeferred('subs');
+    if (t > 132) loadDeferred('formation');
+
+    const beatKick = Math.pow(1 - ((t * BPM / 60) % 1), 4);
+    /* On phones, quantize the full-screen glow and background drift so
+       unchanged values skip the style write (and its repaint) entirely. */
+    const glow = LITE ? Math.round((.12 + beatKick * .34) / .06) * .06 : .12 + beatKick * .34;
+    const glowStr = glow.toFixed(3);
+    if (beatGlow.style.opacity !== glowStr) beatGlow.style.opacity = glowStr;
+
+    if (seg.bg !== lastBgKey) { lastBgKey = seg.bg; setStageBg(seg.bg); }
+    const zoom = LITE ? 1.03 + prog * .05 : 1.03 + prog * .09;
+    const bgTransform = LITE
+      ? `scale(${zoom.toFixed(3)}) translate3d(${Math.round(Math.sin(t * .16) * 5)}px,0,0)`
+      : `scale(${zoom.toFixed(4)}) translate3d(${(Math.sin(t * .16) * 11).toFixed(1)}px,0,0)`;
+    if (bgWrap.style.transform !== bgTransform) bgWrap.style.transform = bgTransform;
+
+    if (seg.type !== lastSegType) {
+      lastSegType = seg.type;
+      Object.keys(scenes).forEach(k => { scenes[k].style.opacity = k === seg.type ? '1' : '0'; });
+    }
+    const scene = scenes[seg.type];
+    const exit = prog > .9 ? easeInOut((prog - .9) / .1) : 0;
+
+    if (seg.type === 'opening') {
+      const e = easeOutExpo(localT / 1.5);
+      scene.style.opacity = (e * (1 - exit)).toFixed(3);
+      scene.style.transform = `scale(${(1.04 - e * .04 + prog * .035).toFixed(4)})`;
+      openingPhrase.style.transform = `translateY(${((1 - e) * 34).toFixed(1)}px)`;
+    } else if (seg.type === 'match') {
+      const e1 = easeOutExpo(localT / 1.2), e2 = easeOutExpo((localT - .7) / 1.2),
+            e3 = easeOutCubic((localT - 2.1) / 1.1), e4 = easeOutCubic((localT - 3.1) / 1.2);
+      scene.style.opacity = (1 - exit).toFixed(3);
+      scene.style.transform = `scale(${(1 + prog * .04).toFixed(4)})`;
+      matchLeague.style.opacity = e1;
+      matchHome.style.opacity = e2;
+      matchHome.style.transform = `scale(${(1.24 - e2 * .24).toFixed(4)})`;
+      matchVs.style.opacity = e3;
+      matchAway.style.opacity = e3;
+      matchAway.style.transform = `translateY(${((1 - e3) * 28).toFixed(1)}px)`;
+      matchMeta.style.opacity = e4;
+      matchMeta.style.transform = `translateY(${((1 - e4) * 30).toFixed(1)}px)`;
+    } else if (seg.type === 'title') {
+      const e = easeOutExpo(localT / 1.1);
+      scene.style.opacity = (e * (1 - exit)).toFixed(3);
+      titleMain.style.transform = `scale(${(1.32 - e * .32 + beatKick * .012).toFixed(4)})`;
+      titleUnits.style.opacity = easeOutCubic((localT - .8) / 1);
+      if (localT < 2) {
+        countdown.textContent = '';
+        countdown.style.opacity = '0';
+      } else {
+        const n = 3 - Math.floor(localT - 2);
+        const frac = (localT - 2) % 1;
+        countdown.textContent = String(clamp(n, 1, 3));
+        countdown.style.opacity = (1 - clamp((frac - .72) / .28, 0, 1)).toFixed(3);
+        countdown.style.transform = `scale(${(1.55 - easeOutExpo(frac / .45) * .55).toFixed(4)})`;
+      }
+    } else if (seg.type === 'bumper') {
+      const e = easeOutExpo(localT / .62);
+      const out = prog > .78 ? easeInOut((prog - .78) / .22) : 0;
+      scene.style.opacity = (e * (1 - out)).toFixed(3);
+      bumperPos.style.transform = `scale(${(1.7 - e * .7 + prog * .06).toFixed(4)})`;
+      bumperLabel.style.opacity = easeOutCubic((localT - .35) / .55);
+      bumperNums.style.opacity = easeOutCubic((localT - .55) / .55);
+      bumperNums.style.transform = `translateY(${((1 - easeOutCubic((localT - .55) / .55)) * 24).toFixed(1)}px)`;
+    } else if (seg.type === 'player') {
+      bindPlayer(seg.idx);
+      const p = STARTERS[seg.idx];
+      const enter = easeOutExpo(localT / 1.0);
+      const infoEnter = easeOutCubic((localT - .25) / .85);
+      scene.style.opacity = '1';
+      plBgNum.style.opacity = (enter * (1 - exit) * .92).toFixed(3);
+      plBgNum.style.transform = `scale(${(1.55 - enter * .55 + prog * .07).toFixed(4)}) translateX(${(-34 + prog * 52).toFixed(1)}px)`;
+      plFrame.style.opacity = (enter * (1 - exit)).toFixed(3);
+      plFrame.style.transform = `translateX(${((1 - enter) * 180 + exit * 150).toFixed(1)}px) scale(${(1 + prog * .045).toFixed(4)})`;
+      plInfo.style.opacity = (infoEnter * (1 - exit)).toFixed(3);
+      plInfo.style.transform = `translateX(${((1 - infoEnter) * -82 - exit * 66).toFixed(1)}px)`;
+      plStageTag.style.opacity = (infoEnter * (1 - exit)).toFixed(3);
+      const slam = easeOutExpo(localT / .72);
+      plNum.style.transform = `scale(${(2.05 - slam * 1.05).toFixed(4)})`;
+      const roll = clamp((localT - .08) / .8, 0, 1);
+      const numText = roll >= 1 ? String(p.num) : String(Math.round(p.num * easeOutCubic(roll))).padStart(2, '0');
+      if (plNum.textContent !== numText) plNum.textContent = numText;
+    } else if (seg.type === 'coach') {
+      const e = easeOutExpo(localT / 1.35);
+      scene.style.opacity = (e * (1 - exit)).toFixed(3);
+      scene.style.transform = `scale(${(0.95 + prog * .09).toFixed(4)})`;
+      coachFrame.style.opacity = e.toFixed(3);
+      coachFrame.style.transform = `translateY(${((1 - e) * 36).toFixed(1)}px) scale(${(0.94 + e * .06).toFixed(4)})`;
+    } else if (seg.type === 'subs') {
+      scene.style.opacity = (1 - exit).toFixed(3);
+      scene.style.transform = 'none';
+      subCards.forEach((card, i) => {
+        const e = easeOutExpo((localT - .25 - i * .3) / .9);
+        card.style.opacity = e.toFixed(3);
+        card.style.transform = `translate3d(0,${((1 - e) * 44).toFixed(1)}px,0) scale(${(0.92 + e * .08).toFixed(4)})`;
+      });
+    } else if (seg.type === 'formation') {
+      scene.style.opacity = (1 - exit).toFixed(3);
+      scene.style.transform = 'none';
+      pitchBoard.style.transform = LITE ? 'rotateX(7deg)' :
+        `rotateX(${(10 - prog * 4).toFixed(2)}deg) rotateY(${(Math.sin(t * .7) * 2).toFixed(2)}deg)`;
+      pitchNodeEls.forEach((node, i) => {
+        const e = easeOutExpo((localT - .3 - i * .42) / .8);
+        node.style.opacity = e.toFixed(3);
+        node.style.transform = `translate(-50%,-50%) scale(${(0.42 + e * .58).toFixed(4)})`;
+      });
+      tacticalLinks.setAttribute('opacity', clamp((localT - 4.6) / 2.2, 0, .9).toFixed(2));
+      if (!LITE) tacticalLinks.setAttribute('stroke-dashoffset', (-t * 1.6).toFixed(2));
+    } else if (seg.type === 'finale') {
+      const e = easeOutExpo(localT / 1.5);
+      const fade = localT > 16.8 ? clamp((localT - 16.8) / 2, 0, 1) : 0;
+      scene.style.opacity = (e * (1 - fade)).toFixed(3);
+      scene.style.transform = `scale(${(0.93 + prog * .12).toFixed(4)})`;
+      finEmblemWrap.style.transform = `scale(${(0.84 + e * .16).toFixed(4)})`;
+      finRings.style.transform = `rotate(${(-t * 11).toFixed(2)}deg)`;
+    }
+
+    if (wipeTimer > 0) {
+      wipeTimer = Math.max(0, wipeTimer - dt * 2.7);
+      const p = 1 - wipeTimer;
+      wipeOverlay.style.opacity = (Math.sin(p * Math.PI) * .88).toFixed(3);
+      wipeOverlay.style.transform = `translateX(${(-125 + p * 250).toFixed(1)}%) skewX(-8deg)`;
+    } else wipeOverlay.style.opacity = '0';
+    if (flashStrength > 0) {
+      flashStrength = Math.max(0, flashStrength - dt * 2.5);
+      flashOverlay.style.opacity = flashStrength.toFixed(3);
+      flashOverlay.style.transform = `translateX(${((0.95 - flashStrength) * 7 - 3).toFixed(1)}px)`;
+    } else flashOverlay.style.opacity = '0';
+  }
+
+  /* ---------- controls ---------- */
+  let lastSeekPct = -1, lastSeekSec = -1;
+  function updateSeekUi(t) {
+    const pct = Math.round(t / TOTAL * 1000) / 10;
+    if (pct !== lastSeekPct) { lastSeekPct = pct; seekFill.style.width = pct + '%'; }
+    const sec = Math.round(t);
+    if (sec !== lastSeekSec) { lastSeekSec = sec; seekBar.setAttribute('aria-valuenow', String(sec)); }
+  }
+  /* seekAudio=false while scrubbing: the picture previews the position and
+     the audio is seeked once, on release. Seeking the audio on every
+     pointermove makes phones stutter and can wedge the stream. */
+  function seekTo(t, seekAudio) {
+    currentTime = clamp(t, 0, TOTAL - .05);
+    activeSegId = null; activePlayerIdx = -1; wipeTimer = 0; flashStrength = 0;
+    if (btnStart.textContent.indexOf('REPLAY') !== -1) btnStart.textContent = '▶ PLAY';
+    if (seekAudio !== false) seekBgmTo(currentTime);
+    renderAt(currentTime, .016);
+    updateSeekUi(currentTime);
+  }
+  function seekFromX(clientX) {
+    const r = seekTrack.getBoundingClientRect();
+    if (r.width > 0) seekTo((clientX - r.left) / r.width * TOTAL, false);
+  }
+  seekBar.addEventListener('pointerdown', e => {
+    e.stopPropagation(); e.preventDefault(); scrubbing = true;
+    seekBar.classList.add('scrubbing');
+    try { seekBar.focus({ preventScroll: true }); } catch (_) {}
+    try { seekBar.setPointerCapture(e.pointerId); } catch (_) {}
+    if (isPlaying) bgm.pause();
+    seekFromX(e.clientX);
+  });
+  seekBar.addEventListener('pointermove', e => { if (scrubbing) { e.stopPropagation(); seekFromX(e.clientX); } });
+  function endScrub() {
+    if (!scrubbing) return;
+    scrubbing = false; seekBar.classList.remove('scrubbing');
+    seekBgmTo(currentTime);
+    if (isPlaying) {
+      playBgm();
+      lastFrameMs = performance.now();
+    }
+  }
+  seekBar.addEventListener('pointerup', endScrub);
+  seekBar.addEventListener('pointercancel', endScrub);
+  seekBar.addEventListener('click', e => e.stopPropagation());
+  seekBar.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); seekTo(currentTime + 5); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); seekTo(currentTime - 5); }
+    else if (e.key === 'Home') { e.preventDefault(); seekTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); seekTo(TOTAL - 1); }
+  });
+
+  function lockPortrait() {
+    try {
+      const o = window.screen && window.screen.orientation;
+      if (o && o.lock) { const p = o.lock('portrait'); if (p && p.catch) p.catch(() => {}); }
+    } catch (_) {}
+  }
+  function enterFullscreen() {
+    try {
+      if (document.fullscreenElement) { lockPortrait(); return; }
+      const req = viewport.requestFullscreen || viewport.webkitRequestFullscreen;
+      if (!req) return;
+      const p = req.call(viewport);
+      if (p && p.then) p.then(lockPortrait).catch(() => {}); else lockPortrait();
+    } catch (_) {}
+  }
+  const bufferingEl = $('buffering');
+  function showBuffering(show) { bufferingEl.classList.toggle('show', !!show && isPlaying && !audioFailed); }
+  bgm.addEventListener('waiting', () => showBuffering(true));
+  bgm.addEventListener('stalled', () => showBuffering(true));
+  bgm.addEventListener('playing', () => showBuffering(false));
+  bgm.addEventListener('canplay', () => showBuffering(false));
+  bgm.addEventListener('pause', () => {
+    /* Paused from outside (phone call, OS interruption) while we think we
+       are playing: return to the gate instead of freezing mid-scene.
+       Our own pauses clear isPlaying/scrubbing first, so they skip this. */
+    if (isPlaying && !scrubbing && !bgm.ended) pausePlayback();
+  });
+  bgm.addEventListener('error', () => {
+    /* No audio at all (e.g. the file failed to load): keep the movie
+       running silently on the frame clock instead of freezing it. */
+    audioFailed = true;
+    showBuffering(false);
+  });
+  function playBgm() {
+    if (audioFailed) return;
+    if (bgm.readyState < 3) showBuffering(true);
+    const p = bgm.play();
+    if (p && p.catch) p.catch(err => {
+      /* AbortError just means a pause/scrub interrupted this play() call.
+         Anything else (autoplay policy, interruption): back to the gate
+         so the next tap is a clean user gesture. */
+      if (isPlaying && (!err || err.name !== 'AbortError')) pausePlayback();
+    });
+  }
+  function startPlayback() {
+    enterFullscreen();
+    if (currentTime >= TOTAL - .1) seekTo(0);
+    startGate.classList.add('hidden');
+    document.body.classList.remove('paused');
+    isPlaying = true;
+    seekBgmTo(currentTime);
+    playBgm();
+    lastFrameMs = performance.now();
+  }
+  function pausePlayback() {
+    if (!audioFailed && bgm.readyState >= 1) currentTime = clamp(bgm.currentTime, 0, TOTAL - .05);
+    isPlaying = false;
+    bgm.pause();
+    showBuffering(false);
+    document.body.classList.add('paused');
+    btnStart.textContent = '▶ PLAY';
+    startGate.classList.remove('hidden');
+    renderAt(currentTime, .016);
+    updateSeekUi(currentTime);
+  }
+  btnStart.addEventListener('click', e => { e.stopPropagation(); startPlayback(); });
+  startGate.addEventListener('click', e => { e.stopPropagation(); startPlayback(); });
+  viewport.addEventListener('click', () => { if (isPlaying) pausePlayback(); });
+  window.addEventListener('keydown', e => {
+    if (e.code !== 'Space' && e.code !== 'Enter') return;
+    if (document.activeElement === seekBar && e.code === 'Enter') return;
+    e.preventDefault();
+    if (isPlaying) pausePlayback(); else startPlayback();
+  });
+  window.addEventListener('resize', () => {
+    if (!LITE && (window.matchMedia('(max-width: 900px)').matches ||
+        (window.matchMedia('(pointer: coarse)').matches && window.matchMedia('(max-width: 1180px)').matches))) {
+      LITE = true;
+      document.documentElement.classList.add('lite');
+    }
+  });
+
+  function finishPlayback() {
+    currentTime = TOTAL - .05;
+    isPlaying = false;
+    bgm.pause();
+    showBuffering(false);
+    document.body.classList.add('paused');
+    btnStart.textContent = '▶ REPLAY 03:00 MOVIE';
+    startGate.classList.remove('hidden');
+    renderAt(currentTime, .016);
+    updateSeekUi(currentTime);
+  }
+  bgm.addEventListener('ended', () => { if (isPlaying) finishPlayback(); });
+
+  function loop(nowMs) {
+    requestAnimationFrame(loop);
+    if (LITE && nowMs - lastRenderMs < 1000 / 30 - 1) return;
+    const dt = Math.min(.25, Math.max(0, (nowMs - lastFrameMs) / 1000));
+    lastFrameMs = nowMs; lastRenderMs = nowMs;
+    if (isPlaying && !scrubbing) {
+      /* Picture follows the audio clock; rendering jank can only make a
+         frame late, never make the sound skip. The frame clock is only a
+         silent fallback if the audio file itself failed to load. */
+      currentTime = audioFailed ? currentTime + dt : audioClockTime(nowMs);
+      if (currentTime >= TOTAL - .02) { finishPlayback(); return; }
+      renderAt(currentTime, dt);
+      updateSeekUi(currentTime);
+    } else if (wipeTimer > 0 || flashStrength > 0) {
+      renderAt(currentTime, dt);
+    }
+  }
+  renderAt(0, .016);
+  updateSeekUi(0);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
