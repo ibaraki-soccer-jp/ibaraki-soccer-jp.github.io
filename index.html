@@ -476,8 +476,28 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .clubhead.kashima .name{font-size:1.4rem}
  .clubhead.kashima .meta{font-size:.92rem;line-height:1.55}
 }
+
+/* ホーム冒頭スタメンタブ */
+.home-lineup{margin-top:.85rem}
+.home-lineup-head{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.home-lineup-title{font-size:1.05rem;font-weight:900;letter-spacing:.04em}
+.home-lineup-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;margin-top:.65rem;padding:.3rem;border-radius:999px;background:rgb(0 0 0/.38);border:1px solid rgb(255 255 255/.45)}
+.home-lineup-tabs button{appearance:none;border:0;border-radius:999px;background:transparent;color:#fff;font:inherit;font-size:.98rem;font-weight:900;line-height:1.4;padding:.5rem .4rem;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.home-lineup-tabs button[aria-selected="true"]{background:#fff;color:#101318}
+.home-lineup-tabs button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.home-lineup-panel{display:none;margin-top:.7rem}
+.home-lineup-panel.active{display:block}
+.home-lineup .pitch{padding:1.35rem .45rem;border-radius:16px}
+.home-lineup .lineup{gap:1.05rem}
+.home-lineup .lineup .line span{font-size:.9rem;padding:.34rem .42rem}
+@media (max-width:760px){
+ .home-lineup .pitch{padding:1.25rem .3rem}
+ .home-lineup .lineup{gap:.95rem}
+ .home-lineup .lineup .line{gap:.22rem}
+ .home-lineup .lineup .line span{font-size:.82rem;padding:.3rem .28rem;letter-spacing:-.02em}
+}
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223e">
+<link rel="stylesheet" href="meikan/style.css?v=20261223f">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -557,9 +577,34 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
     <div class="live-progress" id="live-kashima" data-club="kashima" data-live-state="before" aria-label="清水対鹿島の途中経過">
      <div class="live-head"><span class="live-badge">試合前</span><span class="live-updated">12月23日 更新</span></div>
      <ol class="live-steps" aria-label="試合の進行"><li>前半</li><li>前半終了</li><li>後半</li><li>試合終了</li></ol>
-     <ul class="live-events">
-      <li class="live-event-note"><span>予想スタメンは鹿島タブの次の試合の分析に載せています。公式先発メンバーは17時ごろの発表で置き換えます。</span></li>
-     </ul>
+     <!-- スタメン表示 ここから。発表前は予想スタメン、発表後は見出しを公式先発メンバーに替え、両パネルの配置図を公式配置に差し替える -->
+     <div class="home-lineup" id="home-lineup" data-lineup-state="predicted">
+      <div class="home-lineup-head"><span class="home-lineup-title" id="home-lineup-title">予想スタメン</span></div>
+      <div class="home-lineup-tabs" role="tablist" aria-label="スタメンの表示切り替え">
+       <button type="button" role="tab" id="home-lineup-tab-kashima" data-lineup-tab="kashima" aria-selected="true" aria-controls="home-lineup-kashima">鹿島</button>
+       <button type="button" role="tab" id="home-lineup-tab-shimizu" data-lineup-tab="shimizu" aria-selected="false" aria-controls="home-lineup-shimizu">清水</button>
+      </div>
+      <div class="home-lineup-panel active" role="tabpanel" id="home-lineup-kashima" aria-labelledby="home-lineup-tab-kashima">
+       <div class="pitch"><div class="lineup">
+        <div class="formation">4-4-2</div>
+        <div class="line"><span>吉田湊海</span><span>レオ セアラ</span></div>
+        <div class="line"><span>松村優太</span><span>マテウス<br>ブエノ</span><span>三竿健斗</span><span>ヤン<br>マテウス</span></div>
+        <div class="line"><span>小川諒也</span><span style="font-size:.72rem">元砂晏翔仁<br>ウデンバ</span><span>植田直通</span><span>津久井佳祐</span></div>
+        <div class="line"><span>早川友基</span></div>
+       </div></div>
+      </div>
+      <div class="home-lineup-panel" role="tabpanel" id="home-lineup-shimizu" aria-labelledby="home-lineup-tab-shimizu" hidden>
+       <div class="pitch"><div class="lineup">
+        <div class="formation">3-4-2-1</div>
+        <div class="line"><span>ジャーメイン良</span></div>
+        <div class="line"><span>小塚和季</span><span>嶋本悠大</span></div>
+        <div class="line"><span>カピシャーバ</span><span>小泉慶</span><span>弓場将輝</span><span>井上健太</span></div>
+        <div class="line"><span style="font-size:.72rem">マテウス<br>ブルネッティ</span><span>パク<br>スンウク</span><span>須貝英大</span></div>
+        <div class="line"><span>梅田透吾</span></div>
+       </div></div>
+      </div>
+     </div>
+     <!-- スタメン表示 ここまで -->
      <p class="live-note">鹿島はリーグ戦2連勝で8位、勝ち点31です。鈴木優磨は左第五中足骨骨折で清水戦を欠場します。治療期間は非公表です。天皇杯は準決勝進出を懸けて清水と対戦します。</p>
     </div></div>
    </article>
@@ -984,11 +1029,21 @@ if(name!=="meikan")window.scrollTo({top:0,behavior:"smooth"});
 if(name==="meikan")loadMeikan();
 }
 tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+const lineupTabButtons=[...document.querySelectorAll("[data-lineup-tab]")];
+function showLineup(name){
+ lineupTabButtons.forEach(b=>b.setAttribute("aria-selected",String(b.dataset.lineupTab===name)));
+ document.querySelectorAll(".home-lineup-panel").forEach(p=>{
+  const active=p.id==="home-lineup-"+name;
+  p.classList.toggle("active",active);
+  p.hidden=!active;
+ });
+}
+lineupTabButtons.forEach(b=>b.addEventListener("click",()=>showLineup(b.dataset.lineupTab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223e";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223e";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223f";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223f";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
