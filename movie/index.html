@@ -177,23 +177,6 @@
     border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, rgba(181,0,45,.48) 0%, rgba(181,0,45,.16) 48%, transparent 70%);
   }
-  .hud-ring {
-    position: absolute; z-index: 4; border-radius: 50%; pointer-events: none;
-    right: -13cqw; top: 8cqh; width: 82cqw; height: 82cqw;
-    border: 2px dashed rgba(229,193,88,.72);
-    box-shadow: 0 0 34px rgba(181,0,45,.5), inset 0 0 34px rgba(181,0,45,.32);
-    will-change: transform, opacity;
-  }
-  .hud-ring::before, .hud-ring::after {
-    content: ''; position: absolute; border-radius: 50%;
-  }
-  .hud-ring::before { inset: 5.5cqw; border: 1px solid rgba(255,255,255,.34); border-top-color: var(--gold); border-bottom-color: var(--crimson); }
-  .hud-ring::after { inset: 12cqw; border: 1px dashed rgba(181,0,45,.72); }
-  .pl-shockwave {
-    position: absolute; z-index: 5; right: 8cqw; top: 17cqh; width: 42cqw; height: 42cqw;
-    border-radius: 50%; border: 4px solid var(--gold); opacity: 0; pointer-events: none;
-    box-shadow: 0 0 38px rgba(181,0,45,.9); will-change: transform, opacity;
-  }
   .pl-cutout {
     position: absolute; z-index: 6; right: -34cqw; bottom: calc(var(--safe-bottom) + 25cqh);
     height: 63cqh; max-width: none; pointer-events: none;
@@ -260,15 +243,6 @@
     margin: -39cqw 0 0 -39cqw; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, rgba(181,0,45,.5) 0%, rgba(181,0,45,.16) 48%, transparent 70%);
   }
-  .coach-rings {
-    position: absolute; left: 50%; top: 44%; width: 64cqw; height: 64cqw;
-    margin: -32cqw 0 0 -32cqw; will-change: transform;
-  }
-  .coach-rings::before, .coach-rings::after {
-    content: ''; position: absolute; inset: 0; border-radius: 50%;
-    border: 2px dashed rgba(229,193,88,.78); box-shadow: 0 0 38px rgba(181,0,45,.55);
-  }
-  .coach-rings::after { inset: 6cqw; border-style: solid; border-color: rgba(181,0,45,.8); }
   .coach-photo {
     position: absolute; left: 50%; bottom: 0; height: 100%; max-width: none;
     transform: translateX(-50%); pointer-events: none;
@@ -432,7 +406,7 @@
   @keyframes bufSpin { to { transform: rotate(360deg); } }
 
   /* lite paint path for phones */
-  html.lite #bgWrap, html.lite .scene, html.lite .pl-cutout, html.lite .hud-ring,
+  html.lite #bgWrap, html.lite .scene, html.lite .pl-cutout,
   html.lite .sub-card, html.lite .pitch-node, html.lite .pitch-board { will-change: auto; }
   /* A drop-shadow filter on a moving portrait repaints every frame on
      phones and starves everything else; the halo behind it carries the glow. */
@@ -440,7 +414,6 @@
   html.lite .spark { box-shadow: none; }
   html.lite .sub-ava { filter: none; }
   html.lite .sub-card, html.lite .pitch-board, html.lite .pl-pos-badge, html.lite .gate-btn { box-shadow: none; }
-  html.lite .hud-ring { box-shadow: none; }
   @media (prefers-reduced-motion: reduce) {
     #ledTrack, .spark { animation: none; }
   }
@@ -486,8 +459,6 @@
     <section id="scenePlayer" class="scene">
       <div id="plBgNum" class="pl-bg-num">1</div>
       <div class="pl-halo" id="plHalo"></div>
-      <div class="hud-ring" id="plRing"></div>
-      <div id="plShockwave" class="pl-shockwave"></div>
       <img id="plCutout" class="pl-cutout" alt="" decoding="async" />
       <div id="sparkLayer"></div>
       <div class="pl-stage-tag" id="plStageTag">鹿島の絶対的守護神</div>
@@ -509,7 +480,6 @@
 
     <section id="sceneCoach" class="scene">
       <div class="coach-portrait">
-        <div class="coach-rings" id="coachRings"></div>
         <img class="coach-photo" id="coachPhoto" src="assets/cutouts/coach.webp"
              srcset="assets/sm/cut-coach.webp 449w, assets/cutouts/coach.webp 799w"
              sizes="(max-width: 900px) 76vw, 43vh" alt="鬼木 達" decoding="async" />
@@ -693,11 +663,11 @@
         matchAway = $('matchAway'), matchMeta = $('matchMeta');
   const titleMain = $('titleMain'), countdown = $('countdown'), titleUnits = $('titleUnits');
   const bumperPos = $('bumperPos'), bumperLabel = $('bumperLabel'), bumperNums = $('bumperNums'), bumperKicker = $('bumperKicker');
-  const plBgNum = $('plBgNum'), plHalo = $('plHalo'), plRing = $('plRing'), plShockwave = $('plShockwave'),
+  const plBgNum = $('plBgNum'), plHalo = $('plHalo'),
         plCutout = $('plCutout'), plStageTag = $('plStageTag'), plInfo = $('plInfo'),
         plPos = $('plPos'), plUnit = $('plUnit'), plNum = $('plNum'),
         plEnFirst = $('plEnFirst'), plEnLast = $('plEnLast'), plJpName = $('plJpName');
-  const coachRings = $('coachRings'), coachPhoto = $('coachPhoto'), finRings = $('finRings'), pitchBoard = $('pitchBoard');
+  const coachPhoto = $('coachPhoto'), finRings = $('finRings'), pitchBoard = $('pitchBoard');
   const tacticalLinks = $('tacticalLinks');
 
   /* Top HUD: venue on the left, stadium location in the centre. */
@@ -955,11 +925,6 @@
       plBgNum.style.transform = `scale(${(1.55 - enter * .55 + prog * .07).toFixed(4)}) translateX(${(-34 + prog * 52).toFixed(1)}px)`;
       plHalo.style.opacity = (enter * (1 - exit) * (.72 + beatKick * .42)).toFixed(3);
       plHalo.style.transform = `scale(${(0.92 + prog * .15).toFixed(4)})`;
-      plRing.style.opacity = (enter * (1 - exit)).toFixed(3);
-      plRing.style.transform = `rotate(${(t * 16).toFixed(2)}deg) scale(${(0.94 + prog * .1).toFixed(4)})`;
-      const shock = clamp(localT / 1.15, 0, 1);
-      plShockwave.style.transform = `scale(${(0.45 + shock * 2.5).toFixed(3)})`;
-      plShockwave.style.opacity = (Math.sin(shock * Math.PI) * .8).toFixed(3);
       plCutout.style.opacity = (enter * (1 - exit)).toFixed(3);
       plCutout.style.transform = `translateX(${((1 - enter) * 180 + exit * 150).toFixed(1)}px) scale(${(1 + prog * .045).toFixed(4)})`;
       plInfo.style.opacity = (infoEnter * (1 - exit)).toFixed(3);
@@ -974,7 +939,6 @@
       const e = easeOutExpo(localT / 1.35);
       scene.style.opacity = (e * (1 - exit)).toFixed(3);
       scene.style.transform = `scale(${(0.95 + prog * .09).toFixed(4)})`;
-      coachRings.style.transform = `rotate(${(t * 13).toFixed(2)}deg) scale(${(0.82 + e * .18).toFixed(4)})`;
       coachPhoto.style.opacity = e.toFixed(3);
       coachPhoto.style.transform = `translateX(-50%) translateY(${((1 - e) * 36).toFixed(1)}px) scale(${(0.94 + e * .06).toFixed(4)})`;
     } else if (seg.type === 'subs') {
