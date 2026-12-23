@@ -554,7 +554,7 @@
     </div>
     <div class="gate-kicker">天皇杯 準々決勝</div>
     <div class="gate-title">KASHIMA ANTLERS<br>STARTING XI MOVIE</div>
-    <div class="gate-sub">VS SHIMIZU S-PULSE（清水エスパルス）<br>2026.12.23 · 19:00 KICK OFF<br>メルカリスタジアム（鹿嶋市）<br>公式発表前の予想メンバーです</div>
+    <div class="gate-sub">VS SHIMIZU S-PULSE（清水エスパルス）<br>2026.12.23 · 19:00 KICK OFF<br>メルカリスタジアム（鹿嶋市）</div>
     <button id="btnStartMovie" class="gate-btn" type="button">▶ PLAY 03:00 MOVIE</button>
   </div>
 
@@ -582,23 +582,21 @@
   const easeOutExpo = x => { const c = clamp(x, 0, 1); return c === 1 ? 1 : 1 - Math.pow(2, -10 * c); };
   const easeInOut = x => { const c = clamp(x, 0, 1); return c < .5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2; };
 
-  /* Predicted XI for the Emperor's Cup quarter-final vs Shimizu S-Pulse
-     (2026.12.23, Mercari Stadium), matching the Kashima tab's predicted
-     line-up; replaced by the official XI once announced. Substitutes and
-     the head coach follow the most recent official matchday squad.
+  /* Official XI for the Emperor's Cup quarter-final vs Shimizu S-Pulse
+     (2026.12.23, Mercari Stadium), matching the Kashima tab's official line-up. Substitutes and the head coach are the official matchday squad.
      Announcement order is right-to-left within each line, as line-ups are
-     announced: GK Hayakawa; DF Tsukui / Ueda / Motosuna / Ogawa;
+     announced: GK Hayakawa; DF Tsukui / Chida / Motosuna / Ogawa;
      MF Yan Matheus / Misao / Bueno / Matsumura; FW Leo Ceara / Yoshida.
      x/y are the 4-4-2 kick-off coordinates (attacking toward the top), so
      on the formation board the right-hand players sit on the right:
-     DF right-to-left Tsukui (x86) / Ueda (x62) / Motosuna (x38) /
+     DF right-to-left Tsukui (x86) / Chida (x62) / Motosuna (x38) /
      Ogawa (x14), MF Yan Matheus (x86) / Misao (x62) / Bueno (x38) /
      Matsumura (x14), FW Leo Ceara (x68) / Yoshida (x32), GK centre.
      Every starter has a different background plate and his own catchphrase. */
   const STARTERS = [
     { num: 1,  pos: 'GK', unit: 'GOALKEEPER', first: 'TOMOKI',    last: 'HAYAKAWA',  jp: '早川 友基', catch: '鹿島の絶対的守護神',            bg: 'torii',     x: 50, y: 88 },
     { num: 23, pos: 'DF', unit: 'DEFENDER',   first: 'KEISUKE',   last: 'TSUKUI',    jp: '津久井 佳祐', catch: '危険を先読みするカバーリング',          bg: 'locker',    x: 86, y: 66 },
-    { num: 55, pos: 'DF', unit: 'DEFENDER',   first: 'NAOMICHI',  last: 'UEDA',      jp: '植田 直通', catch: '空中戦で絶対に負けない',            bg: 'antler',    x: 62, y: 68 },
+    { num: 4,  pos: 'DF', unit: 'DEFENDER',   first: 'KAITO',     last: 'CHIDA',     jp: '千田 海人', catch: 'J3から這い上がった男',              bg: 'antler',    x: 62, y: 68 },
     { num: 35, pos: 'DF', unit: 'DEFENDER',   first: 'ANTHONY',   last: 'MOTOSUNA',  jp: '元砂 晏翔仁 ウデンバ', catch: '17歳、192cmの規格外', bg: 'magma',     x: 38, y: 68 },
     { num: 7,  pos: 'DF', unit: 'DEFENDER',   first: 'RYOYA',     last: 'OGAWA',     jp: '小川 諒也', catch: '左足一本で好機を量産する',            bg: 'sunset',    x: 14, y: 66 },
     { num: 18, pos: 'MF', unit: 'MIDFIELDER', first: 'YAN',       last: 'MATHEUS',   jp: 'ヤン・マテウス', catch: '低い重心から一人で打開',          bg: 'pitch',     x: 86, y: 38 },
@@ -610,7 +608,7 @@
   ];
   const SUBS = [
     { num: 21, pos: 'GK', en: 'TAIKI YAMADA',    jp: '山田 大樹', catch: '一投で反撃を始めるGK' },
-    { num: 4,  pos: 'DF', en: 'KAITO CHIDA',     jp: '千田 海人', catch: 'J3から這い上がった男' },
+    { num: 55, pos: 'DF', en: 'NAOMICHI UEDA',   jp: '植田 直通', catch: '空中戦で絶対に負けない' },
     { num: 5,  pos: 'DF', en: 'IKUMA SEKIGAWA',  jp: '関川 郁万', catch: '前で潰し、縦に差し込む' },
     { num: 37, pos: 'DF', en: 'RIKUTO HIROSE',   jp: '広瀬 陸斗', catch: '左右どちらも任せられる' },
     { num: 10, pos: 'MF', en: 'GAKU SHIBASAKI',  jp: '柴崎 岳', catch: 'レアル相手に2発の司令塔' },
