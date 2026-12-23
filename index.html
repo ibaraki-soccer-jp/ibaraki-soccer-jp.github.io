@@ -477,7 +477,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .clubhead.kashima .meta{font-size:.92rem;line-height:1.55}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223b">
+<link rel="stylesheet" href="meikan/style.css?v=20261223c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -637,7 +637,6 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
    <div class="row"><span class="date">清水</span><span class="match">北川航也</span><span>福岡戦でジャーメイン良の得点をアシストしました。</span></div>
   </div>
   <h3>予想スタメン</h3>
-  <p class="note">公式発表ではありません。鹿島はワ―サカの予想をもとにしています。ワ―サカの予想では前線に鈴木優磨が入っていますが、鈴木優磨は左第五中足骨骨折で欠場するため、東京ヴェルディ戦でレオ セアラと組んだ吉田湊海に置き換えています。清水はフットボールチャンネル（12月23日）の予想をもとにしています。公式先発メンバーが17時ごろに発表されたら、この予想を公式メンバーに置き換えます。</p>
   <h3>鹿島の予想スタメン</h3>
   <p class="note">4-4-2の予想です。</p>
   <div class="pitch"><div class="lineup">
@@ -988,8 +987,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223b";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223b";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223c";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223c";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
