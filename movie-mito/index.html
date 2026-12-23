@@ -602,26 +602,26 @@
   const STARTERS = [
     { num: 27, pos: 'GK', unit: 'GOALKEEPER', first: 'JAKUB',   last: 'SLOWIK',    jp: 'ヤクブ・スウォビィク', catch: '最後の砦に立つポーランドの壁', bg: 'lightning', x: 50, y: 88 },
     { num: 6,  pos: 'DF', unit: 'DEFENDER',   first: 'KAZUMA',  last: 'OKAMOTO',   jp: '岡本 一真',       catch: '右サイドを駆け上がる推進力',   bg: 'tunnel',    x: 86, y: 66 },
-    { num: 2,  pos: 'DF', unit: 'DEFENDER',   first: 'MALICK',  last: 'FOFANA',    jp: 'フォファナ・マリック', catch: '対人の強さで中央を締める',     bg: 'obsidian',  x: 62, y: 68 },
+    { num: 2,  pos: 'DF', unit: 'DEFENDER',   first: 'MALICK',  last: 'FOFANA',    jp: 'フォファナ・マリック', catch: '空中戦とフィジカルで中央を締める',     bg: 'obsidian',  x: 62, y: 68 },
     { num: 15, pos: 'DF', unit: 'DEFENDER',   first: 'YASUKI',  last: 'KIMOTO',    jp: '木本 恭生',       catch: '経験で最終ラインを統率する',   bg: 'locker',    x: 38, y: 68 },
-    { num: 3,  pos: 'DF', unit: 'DEFENDER',   first: 'KOSHI',   last: 'OSAKI',     jp: '大崎 航詩',       catch: '左足から繰り出す正確な配球',   bg: 'rainpitch', x: 14, y: 66 },
-    { num: 29, pos: 'MF', unit: 'MIDFIELDER', first: 'KEISUKE', last: 'TADA',      jp: '多田 圭佑',       catch: '右サイドで仕掛けるドリブラー', bg: 'flags',     x: 86, y: 38 },
-    { num: 20, pos: 'MF', unit: 'MIDFIELDER', first: 'YU',      last: 'FUNABASHI', jp: '舩橋 佑',         catch: '中盤でボールを刈り取る',       bg: 'dragon',    x: 62, y: 42 },
+    { num: 3,  pos: 'DF', unit: 'DEFENDER',   first: 'KOSHI',   last: 'OSAKI',     jp: '大崎 航詩',       catch: '左足のキックと対人の強さ',   bg: 'rainpitch', x: 14, y: 66 },
+    { num: 29, pos: 'MF', unit: 'MIDFIELDER', first: 'KEISUKE', last: 'TADA',      jp: '多田 圭佑',       catch: '裏への抜け出しとゴール前の駆け引き', bg: 'flags',     x: 86, y: 38 },
+    { num: 20, pos: 'MF', unit: 'MIDFIELDER', first: 'YU',      last: 'FUNABASHI', jp: '舩橋 佑',         catch: '正確なパスで攻撃のスイッチを入れる',       bg: 'dragon',    x: 62, y: 42 },
     { num: 19, pos: 'MF', unit: 'MIDFIELDER', first: 'TAISHI',  last: 'SEMBA',     jp: '仙波 大志',       catch: '狭い局面を打開する技術',       bg: 'castle',    x: 38, y: 42 },
-    { num: 44, pos: 'MF', unit: 'MIDFIELDER', first: 'MOTOKI',  last: 'NISHIHARA', jp: '西原 源樹',       catch: '左サイドを切り裂くスピード',   bg: 'kairakuen', x: 14, y: 38 },
+    { num: 44, pos: 'MF', unit: 'MIDFIELDER', first: 'MOTOKI',  last: 'NISHIHARA', jp: '西原 源樹',       catch: 'スピードに乗ったドリブル突破',   bg: 'kairakuen', x: 14, y: 38 },
     { num: 22, pos: 'FW', unit: 'FORWARD',    first: 'KAITO',   last: 'TANIGUCHI', jp: '谷口 海斗',       catch: '裏への抜け出しで好機を作る',   bg: 'stadium',   x: 68, y: 14 },
-    { num: 10, pos: 'FW', unit: 'FORWARD',    first: 'ARATA',   last: 'WATANABE',  jp: '渡邉 新太',       catch: 'ゴール前で仕事をする背番号10', bg: 'torii',     x: 32, y: 14 }
+    { num: 10, pos: 'FW', unit: 'FORWARD',    first: 'ARATA',   last: 'WATANABE',  jp: '渡邉 新太',       catch: 'ゴールへの嗅覚と決定力の背番号10', bg: 'torii',     x: 32, y: 14 }
   ];
   const SUBS = [
-    { num: 34, pos: 'GK', en: 'KONOSUKE NISHIKAWA', jp: '西川 幸之介', catch: 'ゴールを守る控えの砦' },
-    { num: 16, pos: 'DF', en: 'YURI TAMURA',        jp: '田村 遊吏',   catch: '最終ラインの若き力' },
+    { num: 34, pos: 'GK', en: 'KONOSUKE NISHIKAWA', jp: '西川 幸之介', catch: 'キック精度で攻撃の起点' },
+    { num: 16, pos: 'DF', en: 'YURI TAMURA',        jp: '田村 遊吏',   catch: '圧倒的なスピードが武器' },
     { num: 50, pos: 'DF', en: 'REI IEIZUMI',        jp: '家泉 怜依',   catch: '空中戦で競り勝つ' },
-    { num: 8,  pos: 'MF', en: 'CHIHIRO KATO',       jp: '加藤 千尋',   catch: '中盤にリズムを作る' },
-    { num: 11, pos: 'MF', en: 'YOSHIKI TORIKAI',    jp: '鳥海 芳樹',   catch: '左足のキックが武器' },
-    { num: 23, pos: 'MF', en: 'SEIGO SUETANI',      jp: '末谷 誓梧',   catch: 'サイドを上下動する運動量' },
-    { num: 30, pos: 'MF', en: 'JIN OKUMURA',        jp: '奥村 仁',     catch: '前線へ飛び込む推進力' },
-    { num: 9,  pos: 'FW', en: 'RYO NEMOTO',         jp: '根本 凌',     catch: 'ゴール前で競り勝つ強さ' },
-    { num: 33, pos: 'FW', en: 'PATRYCK',            jp: 'パトリッキ',  catch: '一瞬で裏を取るスピード' }
+    { num: 8,  pos: 'MF', en: 'CHIHIRO KATO',       jp: '加藤 千尋',   catch: '豊富な運動量と推進力' },
+    { num: 11, pos: 'MF', en: 'YOSHIKI TORIKAI',    jp: '鳥海 芳樹',   catch: 'ゴールに直結する仕掛け' },
+    { num: 23, pos: 'MF', en: 'SEIGO SUETANI',      jp: '末谷 誓梧',   catch: '独特のリズムのドリブル' },
+    { num: 30, pos: 'MF', en: 'JIN OKUMURA',        jp: '奥村 仁',     catch: '背後へ飛び出す積極性' },
+    { num: 9,  pos: 'FW', en: 'RYO NEMOTO',         jp: '根本 凌',     catch: '前線で身体を張る起点' },
+    { num: 33, pos: 'FW', en: 'PATRYCK',            jp: 'パトリッキ',  catch: '屈強なフィジカルと推進力' }
   ];
   const GROUPS = [
     { pos: 'GK', label: 'ゴールキーパー',   en: 'GOALKEEPER',  idx: [0] },
