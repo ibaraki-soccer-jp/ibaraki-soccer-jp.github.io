@@ -477,7 +477,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .clubhead.kashima .meta{font-size:.92rem;line-height:1.55}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261223d">
+<link rel="stylesheet" href="meikan/style.css?v=20261223e">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -643,7 +643,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
    <div class="formation">4-4-2</div>
    <div class="line"><span>吉田湊海</span><span>レオ セアラ</span></div>
    <div class="line"><span>松村優太</span><span>マテウス<br>ブエノ</span><span>三竿健斗</span><span>ヤン<br>マテウス</span></div>
-   <div class="line"><span>小川諒也</span><span>植田直通</span><span style="font-size:.78rem">元砂晏翔仁<br>ウデンバ</span><span>津久井佳祐</span></div>
+   <div class="line"><span>小川諒也</span><span style="font-size:.78rem">元砂晏翔仁<br>ウデンバ</span><span>植田直通</span><span>津久井佳祐</span></div>
    <div class="line"><span>早川友基</span></div>
   </div></div>
   <h3>清水エスパルスの予想スタメン</h3>
@@ -653,7 +653,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
    <div class="line"><span>ジャーメイン良</span></div>
    <div class="line"><span>小塚和季</span><span>嶋本悠大</span></div>
    <div class="line"><span>カピシャーバ</span><span>小泉慶</span><span>弓場将輝</span><span>井上健太</span></div>
-   <div class="line"><span>須貝英大</span><span>パク<br>スンウク</span><span style="font-size:.78rem">マテウス<br>ブルネッティ</span></div>
+   <div class="line"><span style="font-size:.78rem">マテウス<br>ブルネッティ</span><span>パク<br>スンウク</span><span>須貝英大</span></div>
    <div class="line"><span>梅田透吾</span></div>
   </div></div>
  </section>
@@ -987,8 +987,8 @@ tabButtons.forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261223d";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223d";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261223e";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261223e";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
