@@ -173,13 +173,15 @@
     will-change: transform, opacity;
   }
   .pl-halo {
-    position: absolute; right: -24cqw; top: 4cqh; width: 96cqw; height: 96cqw; z-index: 3;
+    position: absolute; right: -14cqw; top: 6cqh; width: 92cqw; height: 92cqw; z-index: 3;
     border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, rgba(181,0,45,.48) 0%, rgba(181,0,45,.16) 48%, transparent 70%);
   }
+  /* Sized and placed so the whole chest — club emblem included — stays
+     inside the frame; only the outer arms bleed off the edges. */
   .pl-cutout {
-    position: absolute; z-index: 6; right: -34cqw; bottom: calc(var(--safe-bottom) + 25cqh);
-    height: 63cqh; max-width: none; pointer-events: none;
+    position: absolute; z-index: 6; right: -6cqw; bottom: calc(var(--safe-bottom) + 24cqh);
+    height: 58cqh; max-width: none; pointer-events: none;
     filter: drop-shadow(-14px 20px 26px rgba(0,0,0,.62)) drop-shadow(0 0 22px rgba(181,0,45,.42));
     will-change: transform, opacity;
   }
@@ -311,15 +313,17 @@
 
   /* finale */
   #sceneFinale { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
-  .fin-rings { position: relative; width: 34cqw; height: 34cqw; margin-bottom: 3.6cqh; }
+  .fin-emblem-wrap { position: relative; width: 40cqw; height: 40cqw; margin-bottom: 3.6cqh; }
+  /* Only the rings rotate; the club emblem itself stays upright. */
+  .fin-rings { position: absolute; inset: 0; }
   .fin-rings::before, .fin-rings::after { content: ''; position: absolute; border-radius: 50%; }
   .fin-rings::before { inset: 0; border: 2px dashed rgba(229,193,88,.82); box-shadow: 0 0 42px rgba(181,0,45,.62); }
-  .fin-rings::after { inset: 5cqw; border: 1px solid rgba(255,255,255,.55); border-top-color: var(--crimson); border-bottom-color: var(--gold); }
+  .fin-rings::after { inset: 3.5cqw; border: 1px solid rgba(255,255,255,.55); border-top-color: var(--crimson); border-bottom-color: var(--gold); }
   .fin-emblem {
-    position: absolute; inset: 9.5cqw; display: flex; align-items: center; justify-content: center;
-    transform: rotate(45deg); background: linear-gradient(135deg, var(--crimson), #3D000F); border: 3px solid var(--gold);
+    position: absolute; left: 50%; top: 50%; width: 27cqw; height: auto;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 10px 26px rgba(0,0,0,.72)) drop-shadow(0 0 20px rgba(181,0,45,.5));
   }
-  .fin-emblem span { transform: rotate(-45deg); font-family: 'Bebas Neue', sans-serif; font-size: 8cqw; color: #FFF3CF; }
   .fin-kicker { font-size: 3.6cqw; margin-bottom: 2.2cqh; }
   .fin-main {
     font-family: 'Noto Sans JP', sans-serif; font-weight: 900; font-size: 11.5cqw; line-height: 1.38; letter-spacing: .07em;
@@ -521,7 +525,10 @@
     </section>
 
     <section id="sceneFinale" class="scene">
-      <div class="fin-rings" id="finRings"><div class="fin-emblem"><span>KA</span></div></div>
+      <div class="fin-emblem-wrap" id="finEmblemWrap">
+        <div class="fin-rings" id="finRings"></div>
+        <img class="fin-emblem" src="assets/emblem.png" alt="鹿島アントラーズ エンブレム" decoding="async" />
+      </div>
       <div class="kicker fin-kicker">KASHIMA ANTLERS</div>
       <div class="fin-main">すべては<br>勝利のために</div>
       <div class="fin-banner">2026.12.23 WED — <span class="kick">19:00 KICK OFF</span><br>メルカリスタジアム（鹿嶋市）</div>
@@ -667,7 +674,7 @@
         plCutout = $('plCutout'), plStageTag = $('plStageTag'), plInfo = $('plInfo'),
         plPos = $('plPos'), plUnit = $('plUnit'), plNum = $('plNum'),
         plEnFirst = $('plEnFirst'), plEnLast = $('plEnLast'), plJpName = $('plJpName');
-  const coachPhoto = $('coachPhoto'), finRings = $('finRings'), pitchBoard = $('pitchBoard');
+  const coachPhoto = $('coachPhoto'), finRings = $('finRings'), finEmblemWrap = $('finEmblemWrap'), pitchBoard = $('pitchBoard');
   const tacticalLinks = $('tacticalLinks');
 
   /* Top HUD: venue on the left, stadium location in the centre. */
@@ -966,7 +973,8 @@
       const fade = localT > 16.8 ? clamp((localT - 16.8) / 2, 0, 1) : 0;
       scene.style.opacity = (e * (1 - fade)).toFixed(3);
       scene.style.transform = `scale(${(0.93 + prog * .12).toFixed(4)})`;
-      finRings.style.transform = `rotate(${(-t * 11).toFixed(2)}deg) scale(${(0.84 + e * .16).toFixed(4)})`;
+      finEmblemWrap.style.transform = `scale(${(0.84 + e * .16).toFixed(4)})`;
+      finRings.style.transform = `rotate(${(-t * 11).toFixed(2)}deg)`;
     }
 
     if (wipeTimer > 0) {
