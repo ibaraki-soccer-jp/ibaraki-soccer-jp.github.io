@@ -8,7 +8,7 @@ let team=teams.find(t=>t.slug==="kashima")||teams[0];
 let current=null,currentTab="profile";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>\"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function age(dob){if(!dob)return null;const b=new Date(dob+"T00:00:00"),n=new Date("2026-12-24T00:00:00");let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a;}
+function age(dob){if(!dob)return null;const b=new Date(dob+"T00:00:00"),n=new Date("2026-12-25T00:00:00");let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a;}
 function initials(p){const f=p.name.split(/\s/);return f.length>1&&/^[\u4e00-\u9fff\u3005]/.test(f[0])?f[0].slice(0,3):p.name.replace(/\s/g,"").slice(0,2);}
 function statVal(p,k){const v=p.stats[k];return v?v[0]:null;}
 function teamRank(key,p){const vals=team.players.map(x=>x[key]??-1);const v=p[key]??-1;return vals.filter(x=>x>v).length+1;}
