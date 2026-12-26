@@ -552,7 +552,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
  .home-lineup .lineup .line span{font-size:.82rem;padding:.3rem .28rem;letter-spacing:-.02em}
 }
 </style>
-<link rel="stylesheet" href="meikan/style.css?v=20261227b">
+<link rel="stylesheet" href="meikan/style.css?v=20261227c">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -635,7 +635,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <ul class="live-events">
       <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
-     <a class="home-lineup-movie" href="movie/?v=20261227b"><span>▶ 12月23日 清水戦のスタメンムービー</span></a>
+     <a class="home-lineup-movie" href="movie/?v=20261227c"><span>▶ 12月23日 清水戦のスタメンムービー</span></a>
     </div></div>
    </article>
    <article class="side mito"><svg class="motif" aria-hidden="true" focusable="false"><use href="#motif-dragon"/></svg>
@@ -648,7 +648,7 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
      <ul class="live-events">
       <li class="live-event-note"><span>公式先発メンバーは試合当日に発表されます。</span></li>
      </ul>
-     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261227b"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
+     <a class="home-lineup-movie" id="home-mito-movie" href="movie-mito/?v=20261227c"><span>▶ 12月19日 FC東京戦</span><span>スタメンムービーを見る</span></a>
     </div></div>
    </article>
   </div>
@@ -722,6 +722,16 @@ h2,h3,.big,.fixture,.club,.when,.venue,.row .match,.absence .player,.stat .label
    <div class="line"><span>松村優太</span><span>マテウス<br>ブエノ</span><span>三竿健斗</span><span>ヤン<br>マテウス</span></div>
    <div class="line"><span>小川諒也</span><span style="font-size:.78rem">元砂晏翔仁<br>ウデンバ</span><span>千田海人</span><span>津久井佳祐</span></div>
    <div class="line"><span>早川友基</span></div>
+  </div></div>
+  <h3>横浜FCの予想スタメン</h3>
+  <p>横浜F・マリノス戦と同じ3-4-2-1を予想します。ルキアンが前線に入り、ジョアン パウロと山田康太がその後ろに並びます。新保海鈴は左サイドから2得点をアシストしており、鹿島はこの供給を止められるかが分かれ目になります。</p>
+  <div class="pitch"><div class="lineup">
+   <div class="formation">3-4-2-1</div>
+   <div class="line"><span>ルキアン</span></div>
+   <div class="line"><span>ジョアン<br>パウロ</span><span>山田康太</span></div>
+   <div class="line"><span>新保海鈴</span><span>小倉陽太</span><span>髙江麗央</span><span>村田透馬</span></div>
+   <div class="line"><span>細井響</span><span>杉田隼</span><span>岩武克弥</span></div>
+   <div class="line"><span>市川暉記</span></div>
   </div></div>
   <h3>前の試合の公式先発メンバー</h3>
   <h3>鹿島の先発メンバー</h3>
@@ -1046,8 +1056,8 @@ lineupTabButtons.forEach(b=>b.addEventListener("click",()=>showLineup(b.dataset.
 let meikanLoaded=false;
 function loadMeikan(){
  if(meikanLoaded)return;meikanLoaded=true;
- const d=document.createElement("script");d.src="meikan/data.js?v=20261227b";
- d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261227b";document.body.appendChild(a);};
+ const d=document.createElement("script");d.src="meikan/data.js?v=20261227c";
+ d.onload=()=>{const a=document.createElement("script");a.src="meikan/app.js?v=20261227c";document.body.appendChild(a);};
  document.body.appendChild(d);
 }
 
