@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <link rel="icon" href="data:," />
-<title>鹿島アントラーズ vs 清水エスパルス — 天皇杯準々決勝 STARTING XI MOVIE</title>
+<title>鹿島アントラーズ vs 横浜FC — 天皇杯準決勝 STARTING XI MOVIE</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@700;900&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -439,11 +439,11 @@
     </section>
 
     <section id="sceneMatch" class="scene">
-      <div class="kicker" id="matchLeague">天皇杯 準々決勝<br>EMPEROR&#8217;S CUP QUARTER-FINAL</div>
+      <div class="kicker" id="matchLeague">天皇杯 準決勝<br>EMPEROR&#8217;S CUP SEMI-FINAL</div>
       <div class="match-team" id="matchHome">KASHIMA<br>ANTLERS</div>
       <div class="match-vs" id="matchVs">VS</div>
-      <div class="match-team away" id="matchAway">SHIMIZU S-PULSE</div>
-      <div id="matchMeta">2026.12.23 WED<br><span class="kick">19:00 KICK OFF</span><br>メルカリスタジアム（鹿嶋市）</div>
+      <div class="match-team away" id="matchAway">YOKOHAMA FC</div>
+      <div id="matchMeta">2026.12.27 SUN<br><span class="kick">15:05 KICK OFF</span><br>フクダ電子アリーナ（千葉市）</div>
     </section>
 
     <section id="sceneTitle" class="scene">
@@ -531,16 +531,16 @@
       </div>
       <div class="kicker fin-kicker">KASHIMA ANTLERS</div>
       <div class="fin-main">すべては<br>勝利のために</div>
-      <div class="fin-banner">2026.12.23 WED — <span class="kick">19:00 KICK OFF</span><br>メルカリスタジアム（鹿嶋市）</div>
+      <div class="fin-banner">2026.12.27 SUN — <span class="kick">15:05 KICK OFF</span><br>フクダ電子アリーナ（千葉市）</div>
     </section>
 
     <div id="hudTop" class="hud">
-      <span class="venue" id="hudVenue">MERCARI STADIUM</span>
-      <span class="venue-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="hudVenueLocation">鹿嶋市</span></span>
-      <span>EMPEROR&#8217;S CUP · QF</span>
+      <span class="venue" id="hudVenue">FUKUDA DENSHI ARENA</span>
+      <span class="venue-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span id="hudVenueLocation">千葉市</span></span>
+      <span>EMPEROR&#8217;S CUP · SF</span>
     </div>
     <div id="hudBottom" class="hud">
-      <span>KASHIMA vs SHIMIZU S-PULSE</span><span class="kick">19:00 KICK OFF</span>
+      <span>KASHIMA vs YOKOHAMA FC</span><span class="kick">15:05 KICK OFF</span>
     </div>
     <div id="ledRibbon" aria-hidden="true"><div id="ledTrack"></div></div>
     <div id="wipeOverlay"></div>
@@ -552,9 +552,9 @@
     <div id="gateBg" aria-hidden="true">
       <img src="assets/sm/bg-stadium.webp" srcset="assets/sm/bg-stadium.webp 360w, assets/bg/stadium.webp 564w" sizes="100vw" alt="" />
     </div>
-    <div class="gate-kicker">天皇杯 準々決勝</div>
+    <div class="gate-kicker">天皇杯 準決勝</div>
     <div class="gate-title">KASHIMA ANTLERS<br>STARTING XI MOVIE</div>
-    <div class="gate-sub">VS SHIMIZU S-PULSE（清水エスパルス）<br>2026.12.23 · 19:00 KICK OFF<br>メルカリスタジアム（鹿嶋市）</div>
+    <div class="gate-sub">VS YOKOHAMA FC（横浜FC）<br>2026.12.27 · 15:05 KICK OFF<br>フクダ電子アリーナ（千葉市）</div>
     <button id="btnStartMovie" class="gate-btn" type="button">▶ PLAY 03:00 MOVIE</button>
   </div>
 
@@ -574,7 +574,7 @@
   const BPM = 128;
   /* 試合ごとにここを替える。venueLocation はスタジアムの所在地
      （ホームのメルカリスタジアムなら鹿嶋市、アウェイならその会場の市区町村）。 */
-  const MATCH = { venue: 'MERCARI STADIUM', venueLocation: '鹿嶋市' };
+  const MATCH = { venue: 'FUKUDA DENSHI ARENA', venueLocation: '千葉市' };
   const bgSrc = key => LITE ? `assets/sm/bg-${key}.webp` : `assets/bg/${key}.webp`;
   const cutSrc = p => LITE ? `assets/sm/cut-${p.num}.webp` : `assets/cutouts/${p.num}.webp`;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -582,20 +582,20 @@
   const easeOutExpo = x => { const c = clamp(x, 0, 1); return c === 1 ? 1 : 1 - Math.pow(2, -10 * c); };
   const easeInOut = x => { const c = clamp(x, 0, 1); return c < .5 ? 2 * c * c : 1 - Math.pow(-2 * c + 2, 2) / 2; };
 
-  /* Official XI for the Emperor's Cup quarter-final vs Shimizu S-Pulse
-     (2026.12.23, Mercari Stadium), matching the Kashima tab's official line-up. Substitutes and the head coach are the official matchday squad.
+  /* Official XI for the Emperor's Cup semi-final vs Yokohama FC
+     (2026.12.27, Fukuda Denshi Arena), matching the Kashima tab's official line-up. Substitutes and the head coach are the official matchday squad.
      Announcement order is right-to-left within each line, as line-ups are
-     announced: GK Hayakawa; DF Tsukui / Chida / Motosuna / Ogawa;
+     announced: GK Hayakawa; DF Hirose / Chida / Motosuna / Ogawa;
      MF Yan Matheus / Misao / Bueno / Matsumura; FW Leo Ceara / Yoshida.
      x/y are the 4-4-2 kick-off coordinates (attacking toward the top), so
      on the formation board the right-hand players sit on the right:
-     DF right-to-left Tsukui (x86) / Chida (x62) / Motosuna (x38) /
+     DF right-to-left Hirose (x86) / Chida (x62) / Motosuna (x38) /
      Ogawa (x14), MF Yan Matheus (x86) / Misao (x62) / Bueno (x38) /
      Matsumura (x14), FW Leo Ceara (x68) / Yoshida (x32), GK centre.
      Every starter has a different background plate and his own catchphrase. */
   const STARTERS = [
     { num: 1,  pos: 'GK', unit: 'GOALKEEPER', first: 'TOMOKI',    last: 'HAYAKAWA',  jp: '早川 友基', catch: '鹿島の絶対的守護神',            bg: 'torii',     x: 50, y: 88 },
-    { num: 23, pos: 'DF', unit: 'DEFENDER',   first: 'KEISUKE',   last: 'TSUKUI',    jp: '津久井 佳祐', catch: '危険を先読みするカバーリング',          bg: 'locker',    x: 86, y: 66 },
+    { num: 37, pos: 'DF', unit: 'DEFENDER',   first: 'RIKUTO',    last: 'HIROSE',    jp: '広瀬 陸斗', catch: '左右どちらも任せられる',          bg: 'locker',    x: 86, y: 66 },
     { num: 4,  pos: 'DF', unit: 'DEFENDER',   first: 'KAITO',     last: 'CHIDA',     jp: '千田 海人', catch: 'J3から這い上がった男',              bg: 'antler',    x: 62, y: 68 },
     { num: 35, pos: 'DF', unit: 'DEFENDER',   first: 'ANTHONY',   last: 'MOTOSUNA',  jp: '元砂 晏翔仁 ウデンバ', catch: '17歳、192cmの規格外', bg: 'magma',     x: 38, y: 68 },
     { num: 7,  pos: 'DF', unit: 'DEFENDER',   first: 'RYOYA',     last: 'OGAWA',     jp: '小川 諒也', catch: '左足一本で好機を量産する',            bg: 'sunset',    x: 14, y: 66 },
@@ -608,14 +608,14 @@
   ];
   const SUBS = [
     { num: 21, pos: 'GK', en: 'TAIKI YAMADA',    jp: '山田 大樹', catch: '一投で反撃を始めるGK' },
-    { num: 55, pos: 'DF', en: 'NAOMICHI UEDA',   jp: '植田 直通', catch: '空中戦で絶対に負けない' },
     { num: 5,  pos: 'DF', en: 'IKUMA SEKIGAWA',  jp: '関川 郁万', catch: '前で潰し、縦に差し込む' },
-    { num: 37, pos: 'DF', en: 'RIKUTO HIROSE',   jp: '広瀬 陸斗', catch: '左右どちらも任せられる' },
+    { num: 23, pos: 'DF', en: 'KEISUKE TSUKUI',  jp: '津久井 佳祐', catch: '危険を先読みするカバーリング' },
+    { num: 55, pos: 'DF', en: 'NAOMICHI UEDA',   jp: '植田 直通', catch: '空中戦で絶対に負けない' },
     { num: 10, pos: 'MF', en: 'GAKU SHIBASAKI',  jp: '柴崎 岳', catch: 'レアル相手に2発の司令塔' },
     { num: 17, pos: 'MF', en: 'ELBER',           jp: 'エウベル', catch: '左から仕掛けて自ら決める' },
     { num: 24, pos: 'MF', en: 'HARUKI HAYASHI',  jp: '林 晴己', catch: 'ドリブルで一気に前へ' },
-    { num: 77, pos: 'FW', en: 'ALEKSANDAR CAVRIC', jp: 'チャヴリッチ', catch: 'プレスから裏へ抜ける' },
-    { num: 34, pos: 'FW', en: 'HOMARE TOKUDA',   jp: '徳田 誉', catch: '背負って収めるポスト役' }
+    { num: 34, pos: 'FW', en: 'HOMARE TOKUDA',   jp: '徳田 誉', catch: '背負って収めるポスト役' },
+    { num: 77, pos: 'FW', en: 'ALEKSANDAR CAVRIC', jp: 'チャヴリッチ', catch: 'プレスから裏へ抜ける' }
   ];
   const GROUPS = [
     { pos: 'GK', label: 'ゴールキーパー',   en: 'GOALKEEPER',  idx: [0] },
@@ -680,7 +680,7 @@
   $('hudVenueLocation').textContent = MATCH.venueLocation;
 
   /* LED ribbon text (duplicated once for a seamless loop). */
-  const ledText = 'KASHIMA ANTLERS vs SHIMIZU S-PULSE ◆ EMPEROR\'S CUP QUARTER-FINAL ◆ STARTING XI ◆ 2026.12.23 WED 19:00 KICK OFF ◆ MERCARI STADIUM ◆ ';
+  const ledText = 'KASHIMA ANTLERS vs YOKOHAMA FC ◆ EMPEROR\'S CUP SEMI-FINAL ◆ STARTING XI ◆ 2026.12.27 SUN 15:05 KICK OFF ◆ FUKUDA DENSHI ARENA ◆ ';
   $('ledTrack').innerHTML = `<span>${ledText}</span><span>${ledText}</span>`;
 
   /* Sparks stay in the side columns so they never cross the player's face. */
