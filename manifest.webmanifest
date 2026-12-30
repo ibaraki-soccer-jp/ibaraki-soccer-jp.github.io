@@ -1,0 +1,23 @@
+{
+  "name": "茨城のサッカー",
+  "short_name": "茨城のサッカー",
+  "start_url": ".",
+  "scope": ".",
+  "display": "browser",
+  "theme_color": "#a80c24",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
